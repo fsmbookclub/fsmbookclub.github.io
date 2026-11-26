@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>날아다니는 스파게티 괴물교 독서회 · FSM Book Club</title>
+<meta name="description" content="날아다니는 스파게티 괴물교 독서회(FSM Book Club) 선언문과 모임 안내. 매월 마지막 주 일요일 16:00 ~ 18:00.">
+<style>
+  :root{
+    --wheat:#f6e7c4;
+    --sauce:#a8321f;
+    --deep:#2b1a12;
+    --noodle:#e8c86a;
+    --paper:#fffaf0;
+    --muted:#6b5445;
+    --line:#eadfc7;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--deep);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+    line-height:1.8;
+    word-break:keep-all;
+  }
+  a{color:var(--sauce);}
+  header{
+    background:var(--deep);
+    color:var(--wheat);
+    padding:20px;
+  }
+  .brand{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:14px;}
+  .mark{
+    width:46px;height:46px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,var(--noodle),var(--sauce) 70%);
+    flex:0 0 auto;
+    display:grid;place-items:center;font-size:1.35rem;
+  }
+  .brand h1{font-size:1.05rem;margin:0;letter-spacing:.02em;font-weight:700;}
+  .brand p{margin:2px 0 0;font-size:.8rem;color:#c9b48a;}
+  nav{background:var(--sauce);position:sticky;top:0;z-index:10;}
+  nav ul{
+    max-width:920px;margin:0 auto;padding:0 20px;list-style:none;
+    display:flex;flex-wrap:wrap;gap:18px;
+  }
+  nav a{
+    display:block;padding:11px 0;color:#fff;text-decoration:none;
+    font-size:.88rem;font-weight:600;
+  }
+  nav a:hover{text-decoration:underline;}
+  .hero{
+    max-width:920px;margin:0 auto;padding:64px 20px 44px;
+    text-align:center;
+  }
+  .hero .kicker{
+    font-size:.82rem;letter-spacing:.22em;color:var(--sauce);
+    text-transform:uppercase;margin:0 0 12px;font-weight:700;
+  }
+  .hero h2{
+    font-size:2.35rem;line-height:1.25;margin:0 0 14px;font-weight:800;
+  }
+  .hero .motto{font-size:1.1rem;color:var(--muted);margin:0 0 26px;font-style:italic;}
+  .schedule-pill{
+    display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+    background:var(--wheat);border:1px solid #e3cf9f;
+    padding:10px 20px;border-radius:999px;font-size:.95rem;font-weight:700;
+  }
+  .hero .noodle{
+    margin:34px auto 0;width:120px;height:6px;border-radius:6px;
+    background:linear-gradient(90deg,var(--noodle),var(--sauce),var(--noodle));
+  }
+  main{max-width:920px;margin:0 auto;padding:0 20px 40px;}
+  section{padding:34px 0;border-top:1px solid var(--line);}
+  section:first-of-type{border-top:0;}
+  .sec-num{
+    display:inline-block;font-size:.82rem;font-weight:800;
+    color:var(--sauce);letter-spacing:.12em;margin-bottom:6px;
+  }
+  section h3{font-size:1.45rem;margin:0 0 14px;line-height:1.35;}
+  .subhead{
+    font-size:1.05rem;font-weight:700;color:var(--sauce);
+    margin:0 0 14px;
+  }
+  p{margin:0 0 14px;color:#3c281d;}
+  p:last-child{margin-bottom:0;}
+  .highlight{
+    background:#fff;border-left:4px solid var(--sauce);
+    padding:14px 18px;border-radius:0 10px 10px 0;
+    margin:18px 0;font-weight:600;color:var(--deep);
+  }
+  .grid{
+    display:grid;gap:14px;margin-top:18px;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  }
+  .card{
+    background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:18px 20px;
+  }
+  .card h4{margin:0 0 8px;font-size:1rem;color:var(--deep);}
+  .card p{margin:0;font-size:.92rem;color:var(--muted);}
+  .steps{
+    list-style:none;padding:0;margin:18px 0;
+    display:grid;gap:12px;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  }
+  .steps li{
+    background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:16px 18px;
+  }
+  .steps strong{display:block;color:var(--sauce);margin-bottom:6px;font-size:.98rem;}
+  .steps span{font-size:.9rem;color:var(--muted);}
+  .creeds{
+    list-style:none;padding:0;margin:18px 0 0;
+    display:grid;gap:12px;
+  }
+  .creeds li{
+    background:var(--wheat);border-radius:12px;padding:16px 20px;
+  }
+  .creeds strong{display:block;font-size:1rem;margin-bottom:4px;}
+  .creeds span{font-size:.93rem;color:#4f3b2e;}
+  .creed-box{
+    background:var(--deep);color:var(--wheat);
+    padding:56px 24px;text-align:center;margin-top:24px;
+  }
+  .creed-inner{max-width:720px;margin:0 auto;}
+  .creed-box .kicker{
+    font-size:.82rem;letter-spacing:.22em;color:var(--noodle);
+    margin:0 0 14px;font-weight:700;
+  }
+  .creed-box p{color:var(--wheat);font-size:1.05rem;margin:0 0 14px;}
+  .creed-box .ramen{
+    margin-top:24px;font-size:1.25rem;font-weight:800;color:var(--noodle);
+  }
+  .creed-box .closing{
+    margin-top:10px;font-size:.95rem;color:#dfd0b0;
+  }
+  footer{
+    max-width:920px;margin:0 auto;padding:28px 20px 48px;
+    font-size:.82rem;color:#8a7767;text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark" aria-hidden="true">🍝</div>
+    <div>
+      <h1>날아다니는 스파게티 괴물교 독서회</h1>
+      <p>THE CHURCH OF THE FLYING SPAGHETTI MONSTER · FSM Book Club</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#s01">01 믿음</a></li>
+    <li><a href="#s02">02 지향점</a></li>
+    <li><a href="#s03">03 읽는 것들</a></li>
+    <li><a href="#s04">04 독서 방식</a></li>
+    <li><a href="#s05">05 태도</a></li>
+    <li><a href="#s06">06 다섯 교리</a></li>
+    <li><a href="#s07">07 공동체</a></li>
+    <li><a href="#creed">선언</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <p class="kicker">THE CHURCH OF THE FLYING SPAGHETTI MONSTER</p>
+  <h2>날아다니는 스파게티 괴물교 독서회</h2>
+  <p class="motto">In Pasta We Trust.</p>
+  <div class="schedule-pill">📅 정기 모임 · 매월 마지막 주 일요일 16:00 ~ 18:00</div>
+  <div class="noodle"></div>
+</div>
+
+<main>
+  <section id="s01">
+    <div class="sec-num">01</div>
+    <h3>우리는 무엇을 믿는가?</h3>
+    <p>우리는 날아다니는 스파게티 괴물을 믿습니다.</p>
+    <p>세상을 창조한 것은 거대한 스파게티 면발일지도 모릅니다. 인간의 역사는 해적과 함께 시작되었을지도 모르고, 우주의 비밀은 어쩌면 미트볼 속에 감춰져 있을지도 모릅니다.</p>
+    <p>물론, 정말 그런지는 알 수 없습니다.</p>
+    <p>하지만 한 가지는 분명합니다.</p>
+    <div class="highlight">우리가 당연하다고 생각하는 것들이 반드시 당연한 것은 아니라는 사실입니다.</div>
+    <p>날아다니는 스파게티 괴물교는 특정한 종교적 믿음과 창조론 교육의 문제를 풍자하기 위해 탄생한 패러디 종교입니다. 우리는 이 유쾌한 발상에서 하나의 태도를 발견합니다.</p>
+    <p>세상의 모든 주장에 질문을 던질 수 있어야 한다는 것.</p>
+    <p>우리는 스파게티 괴물을 숭배하기 위해 모인 것이 아닙니다. 스파게티 괴물을 통해 세상을 조금 다르게 바라보기 위해 모였습니다.</p>
+  </section>
+
+  <section id="s02">
+    <div class="sec-num">02</div>
+    <h3>우리의 지향점</h3>
+    <p class="subhead">Take Nothing for Granted. — 당연한 것은 아무것도 없다.</p>
+    <p>우리는 익숙한 것에 질문을 던집니다.</p>
+    <p>종교는 왜 탄생했을까? 과학은 언제부터 진실의 기준이 되었을까? 사람들은 왜 음모론을 믿을까? 인간은 왜 사랑하고, 경쟁하고, 권력을 추구할까? 우리가 살아가는 사회의 규칙은 누가 만들었을까?</p>
+    <p>이러한 질문에는 정해진 답이 없습니다.</p>
+    <p>우리는 철학에서 답을 찾기도 하고, 과학에서 근거를 발견하기도 하며, 역사와 문학에서 전혀 다른 관점을 만나기도 합니다.</p>
+    <p>때로는 황당한 이야기 하나가 두꺼운 철학책보다 더 많은 질문을 만들어낼 수도 있습니다.</p>
+    <div class="highlight">우리의 목표는 정답을 많이 아는 사람이 되는 것이 아니라, 더 많은 질문을 할 수 있는 사람이 되는 것입니다.</div>
+  </section>
+
+  <section id="s03">
+    <div class="sec-num">03</div>
+    <h3>우리가 읽는 것들</h3>
+    <p class="subhead">Everything is Worth Questioning.</p>
+    <p>우리에게 책의 장르는 중요하지 않습니다. 우리는 세상을 이해하는 데 도움이 되거나, 기존의 생각을 흔들거나, 그저 흥미롭고 기묘하다는 이유만으로도 책을 선택합니다.</p>
+    <div class="grid">
+      <div class="card">
+        <h4>📚 Philosophy | 철학</h4>
+        <p>인간은 어떻게 살아야 하는가? 자유란 무엇인가? 선과 악은 누가 결정하는가?</p>
+      </div>
+      <div class="card">
+        <h4>🔬 Science | 과학</h4>
+        <p>우주는 어떻게 작동하는가? 인간의 의식은 무엇인가? 우리가 알고 있는 과학적 진실은 어디까지 유효한가?</p>
+      </div>
+      <div class="card">
+        <h4>🏛️ History &amp; Society | 역사와 사회</h4>
+        <p>문명은 어떻게 탄생했는가? 권력은 어떻게 유지되는가? 지금의 사회는 어떤 선택들이 쌓여 만들어졌는가?</p>
+      </div>
+      <div class="card">
+        <h4>🛸 Religion &amp; Mystery | 종교와 미스터리</h4>
+        <p>인간은 왜 신을 만들었을까? 미신과 종교의 차이는 무엇일까? 설명할 수 없는 현상은 어떻게 받아들여야 할까?</p>
+      </div>
+      <div class="card">
+        <h4>🧠 Psychology | 심리학</h4>
+        <p>인간은 왜 비합리적인 선택을 할까? 우리는 정말 자신의 생각을 통제할 수 있을까?</p>
+      </div>
+      <div class="card">
+        <h4>📖 Literature | 문학</h4>
+        <p>소설 속 인물의 삶을 통해 인간과 사회를 이해하고, 현실에서는 경험하지 못할 세계를 상상합니다.</p>
+      </div>
+    </div>
+    <p style="margin-top:18px;">우리는 장르의 경계를 두지 않습니다. 중요한 것은 책이 얼마나 어렵고 유명한지가 아니라, 그 책이 우리에게 얼마나 재미있는 질문을 던지는가입니다.</p>
+  </section>
+
+  <section id="s04">
+    <div class="sec-num">04</div>
+    <h3>우리의 독서 방식</h3>
+    <p class="subhead">Read. Think. Question. Discuss.</p>
+    <p>우리는 책을 단순히 완독하는 것을 목표로 하지 않습니다. 한 권의 책을 읽더라도 서로 다른 생각을 가지고, 서로 다른 부분에서 감동하고, 서로 다른 질문을 발견합니다.</p>
+    <ul class="steps">
+      <li><strong>첫째, 받아들입니다.</strong><span>저자가 무엇을 말하고자 하는지 이해합니다. 동의하기 전에 먼저 읽고, 판단하기 전에 맥락을 살펴봅니다.</span></li>
+      <li><strong>둘째, 의심합니다.</strong><span>저자의 주장이 정말 타당한지, 다른 관점은 없는지, 놓치고 있는 것은 무엇인지 생각합니다.</span></li>
+      <li><strong>셋째, 연결합니다.</strong><span>책에서 발견한 생각을 우리의 일상과 사회, 다른 학문과 연결해 봅니다.</span></li>
+      <li><strong>넷째, 나눕니다.</strong><span>서로의 생각을 공유하고 토론합니다. 다른 사람의 관점을 통해 내가 미처 발견하지 못한 세계를 만납니다.</span></li>
+    </ul>
+    <div class="highlight">그리고 마지막으로 질문합니다. “내가 틀렸다면, 무엇이 달라질까?”</div>
+  </section>
+
+  <section id="s05">
+    <div class="sec-num">05</div>
+    <h3>우리가 추구하는 독서모임</h3>
+    <p class="subhead">지적인 호기심과 유쾌한 태도</p>
+    <p>우리는 지식을 권위로 사용하지 않습니다.</p>
+    <p>많이 읽었다는 이유로 우월해지거나, 어려운 용어를 사용한다는 이유로 특별해지는 곳을 만들고 싶지 않습니다.</p>
+    <p>모르는 것을 질문할 수 있고, 엉뚱한 상상을 이야기할 수 있으며, 자신의 생각이 틀렸음을 인정할 수 있는 공간을 지향합니다.</p>
+    <p>진지한 주제를 가볍게 이야기할 수 있지만, 가벼운 태도로 모든 것을 소비하지는 않습니다.</p>
+    <p>음모론을 읽더라도 그것을 무조건 사실로 받아들이지 않고, 종교를 이야기하더라도 특정한 신념을 강요하지 않으며, 과학을 공부하더라도 과학이라는 이름만으로 모든 주장을 맹신하지 않습니다.</p>
+    <div class="highlight">우리는 열린 마음으로 받아들이되, 비판적인 시선으로 바라봅니다.</div>
+  </section>
+
+  <section id="s06">
+    <div class="sec-num">06</div>
+    <h3>우리의 다섯 가지 교리</h3>
+    <ul class="creeds">
+      <li><strong>🍝 제1교리. 의심하라.</strong><span>세상의 모든 당연한 것에는 질문할 여지가 있다.</span></li>
+      <li><strong>🧠 제2교리. 호기심을 잃지 마라.</strong><span>쓸모없는 지식은 없다. 아직 쓸 곳을 발견하지 못했을 뿐이다.</span></li>
+      <li><strong>📖 제3교리. 읽고 생각하라.</strong><span>읽었다는 사실보다 무엇을 생각했는지가 중요하다.</span></li>
+      <li><strong>🗣️ 제4교리. 서로의 생각을 존중하라.</strong><span>토론은 상대를 이기는 경기가 아니라 함께 생각의 범위를 넓히는 과정이다.</span></li>
+      <li><strong>🍺 제5교리. 너무 진지해지지 마라.</strong><span>세상은 충분히 복잡하다. 그러니 가끔은 스파게티 괴물처럼 유쾌하게 살아도 좋다.</span></li>
+    </ul>
+  </section>
+
+  <section id="s07">
+    <div class="sec-num">07</div>
+    <h3>우리가 만들고 싶은 것</h3>
+    <p>우리는 단순히 책을 읽는 사람들의 모임을 넘어, 지적 호기심을 공유하는 작은 공동체를 만들고 싶습니다.</p>
+    <p>책을 읽다가 새로운 분야에 관심을 갖게 되고, 독서모임에서 만난 사람과 또 다른 주제를 탐구하고, 평소라면 지나쳤을 이야기에서 새로운 재미를 발견하는 것.</p>
+    <p>때로는 철학을 이야기하고, 때로는 이상한 인터넷 음모론을 분석하고, 때로는 전혀 쓸모없어 보이는 지식을 나누는 것.</p>
+    <p>우리가 함께하는 시간들이 각자의 세계를 조금씩 넓혀주기를 바랍니다.</p>
+    <div class="highlight">책은 출발점이고, 질문은 방향이며, 대화는 우리가 함께 만들어가는 여정입니다.</div>
+  </section>
+</main>
+
+<div class="creed-box" id="creed">
+  <div class="creed-inner">
+    <p class="kicker">🍝 OUR FINAL CREED</p>
+    <p>세상은 생각보다 이상하고,<br>지식은 생각보다 재미있으며,<br>질문은 생각보다 강력합니다.</p>
+    <p>우리는 모든 것을 알 필요가 없습니다.<br>다만 더 많이 궁금해하고, 더 깊이 생각하고, 서로 다른 생각을 나누기를 바랍니다.</p>
+    <p>그러니 책 한 권을 들고 오세요.<br>어쩌면 그 책이 우주의 비밀을 알려줄 수도 있고, 인간의 본성을 드러낼 수도 있으며, 아무런 쓸모도 없을 수 있습니다.</p>
+    <p>어느 쪽이든 환영합니다.</p>
+    <p class="ramen">R’Amen. 🍝</p>
+    <p class="closing">May the sauce be with you.<br>믿음은 자유롭게, 생각은 비판적으로, 대화는 유쾌하게.</p>
+  </div>
+</div>
+
+<footer>
+  날아다니는 스파게티 괴물교 독서회 (FSM Book Club) · 매월 마지막 주 일요일 16:00 ~ 18:00
+</footer>
+
+</body>
+</html>
