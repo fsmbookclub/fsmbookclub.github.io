@@ -68,7 +68,7 @@
 .rv-count{font-size:.82rem;color:var(--muted);margin:0 0 4px;min-height:1.2em;}
 
 /* ---------- 피드 ---------- */
-.rv-feed{display:grid;gap:16px;margin-top:14px;}
+.rv-feed{display:grid;gap:16px;margin-top:14px;align-items:start;}
 @media (min-width:780px){ .rv-feed{grid-template-columns:1fr 1fr;} }
 
 .rv-card{
