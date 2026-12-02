@@ -290,9 +290,9 @@
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.globalAlpha = 0.95;
-      setFont('300px "Apple Color Emoji","Segoe UI Emoji",sans-serif');
+      setFont('400px "Apple Color Emoji","Segoe UI Emoji",sans-serif');
       ctx.textAlign = 'center';
-      ctx.fillText('🍝', W / 2, 660);
+      ctx.fillText('🍝', W / 2, 690);
       ctx.restore();
     }
 
@@ -532,10 +532,10 @@
       gph.addColorStop(1, '#2a1a0c');
       ctx.fillStyle = gph;
       ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-      setFont('190px "Apple Color Emoji","Segoe UI Emoji",sans-serif');
+      setFont('260px "Apple Color Emoji","Segoe UI Emoji",sans-serif');
       ctx.textAlign = 'center';
       ctx.fillStyle = '#fff';
-      ctx.fillText('🍝', cx, cy + 66);
+      ctx.fillText('🍝', cx, cy + 90);
     }
     ctx.restore();
 

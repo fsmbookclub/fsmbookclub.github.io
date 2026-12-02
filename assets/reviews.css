@@ -3,6 +3,9 @@
    기존 선언문 페이지의 팔레트(wheat/sauce/deep/noodle)를 그대로 씁니다.
    ============================================================ */
 
+/* [hidden]은 .rv-field{display:block}보다 약해서 직접 눌러 둡니다 */
+[hidden]{display:none !important;}
+
 .sr-only{
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap;border:0;
