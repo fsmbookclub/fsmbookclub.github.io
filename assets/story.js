@@ -271,15 +271,26 @@
       ctx.fillStyle = top;
       ctx.fillRect(0, 0, W, 260);
     } else {
-      var bg = ctx.createRadialGradient(W / 2, 520, 60, W / 2, 520, 760);
+      var bg = ctx.createRadialGradient(W / 2, 540, 60, W / 2, 540, 780);
       bg.addColorStop(0, '#3a2413');
       bg.addColorStop(1, '#0d0a08');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, photoH);
       noodleCurves('#e8c86a', 0.16, 1);
       ctx.save();
-      ctx.globalAlpha = 0.9;
-      setFont('220px "Apple Color Emoji","Segoe UI Emoji",sans-serif');
+      ctx.strokeStyle = 'rgba(232,200,106,0.34)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(W / 2, 540, 268, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([10, 14]);
+      ctx.strokeStyle = 'rgba(232,200,106,0.22)';
+      ctx.beginPath();
+      ctx.arc(W / 2, 540, 292, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.95;
+      setFont('300px "Apple Color Emoji","Segoe UI Emoji",sans-serif');
       ctx.textAlign = 'center';
       ctx.fillText('🍝', W / 2, 660);
       ctx.restore();
@@ -433,9 +444,9 @@
       setFont(font(500, 28, SANS));
       ctx.fillStyle = C.muted;
       ctx.textAlign = 'center';
-      ctx.fillText(ellipsize(d.author, pw - 40, ctx.font), lx + cardW / 2, capAfter + 48);
+      ctx.fillText(ellipsize(d.author, pw - 40, ctx.font), lx + cardW / 2, capAfter + 54);
     }
-    drawStarsOnLight(lx + cardW / 2, capAfter + 110, d.rating, 34, 'center');
+    drawStarsOnLight(lx + cardW / 2, capAfter + 118, d.rating, 34, 'center');
     ctx.restore();
 
     // 테이프

@@ -220,6 +220,7 @@
         await Store.signOut();
         state.user = null;
         renderAuthBar();
+        renderFeed();
         toast('로그아웃했습니다.');
       });
     } else {
@@ -624,7 +625,7 @@
 
   function storyFileName() {
     var t = state.story ? state.story.book_title : 'fsm';
-    var safe = t.replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 40) || 'fsm';
+    var safe = String(t).replace(/[^\w가-힣]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'fsm';
     return 'fsm-story-' + safe + '.png';
   }
 
