@@ -62,20 +62,30 @@
     for (var p = 0; p < paragraphs.length; p++) {
       var para = paragraphs[p].trim();
       if (!para) continue;
+      var words = para.split(' ');
       var line = '';
-      for (var i = 0; i < para.length; i++) {
-        var ch = para[i];
-        if (line && ctx.measureText(line + ch).width > maxWidth) {
-          var sp = line.lastIndexOf(' ');
-          if (sp > 0 && /[A-Za-z0-9]/.test(ch)) {
-            lines.push(line.slice(0, sp));
-            line = line.slice(sp + 1) + ch;
-          } else {
-            lines.push(line);
-            line = ch;
+      for (var i = 0; i < words.length; i++) {
+        var word = words[i];
+        var candidate = line ? line + ' ' + word : word;
+        if (ctx.measureText(candidate).width <= maxWidth) {
+          line = candidate;
+          continue;
+        }
+        if (line) { lines.push(line); line = ''; }
+        // 단어 하나가 한 줄보다 길면 글자 단위로 쪼갭니다
+        if (ctx.measureText(word).width > maxWidth) {
+          var chunk = '';
+          for (var c = 0; c < word.length; c++) {
+            if (chunk && ctx.measureText(chunk + word[c]).width > maxWidth) {
+              lines.push(chunk);
+              chunk = word[c];
+            } else {
+              chunk += word[c];
+            }
           }
+          line = chunk;
         } else {
-          line += ch;
+          line = word;
         }
       }
       if (line) lines.push(line);
@@ -361,12 +371,11 @@
     ctx.fillRect(0, 0, W, H);
     paperTexture();
 
-    spacedText(CLUB_EN, W / 2, 124, 10, font(800, 27, SANS), C.sauce, 'center');
-    spacedText(CLUB_FULL, W / 2, 172, 3, font(600, 23, SANS), C.muted, 'center');
+    spacedText(CLUB_EN, W / 2, 130, 10, font(800, 27, SANS), C.sauce, 'center');
 
     // 폴라로이드
     var cardW = 840, cardH = 1010;
-    var cx = W / 2, cy = 214 + cardH / 2;
+    var cx = W / 2, cy = 232 + cardH / 2;
     var angle = -2.4 * Math.PI / 180;
 
     ctx.save();
@@ -541,9 +550,9 @@
     });
 
     setFont(font(500, 32, SANS));
-    ctx.fillStyle = '#c8a76f';
+    ctx.fillStyle = '#d9b982';
     ctx.textAlign = 'center';
-    if (d.author) ctx.fillText(ellipsize(d.author, 800, ctx.font), cx, 1310);
+    if (d.author) ctx.fillText(ellipsize(d.author, 800, ctx.font), cx, 1300);
 
     // 한줄평
     var oneFont = font(700, 74, SERIF);

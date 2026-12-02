@@ -238,7 +238,7 @@
     if (Store.isSupabase) {
       el.modeNote.textContent = '모임원 계정으로 로그인하면 어느 기기에서나 같은 리뷰를 함께 볼 수 있습니다.';
     } else {
-      el.modeNote.textContent = '지금은 체험 모드입니다. 계정과 리뷰가 이 브라우저에만 저장되고 다른 기기와는 공유되지 않습니다. Supabase를 연결하면(assets/config.js) 모임원 모두가 함께 씁니다.';
+      el.modeNote.textContent = '지금은 체험 모드입니다. 계정과 리뷰는 이 브라우저에만 저장되고, 다른 기기와는 공유되지 않습니다.';
     }
   }
 
@@ -397,7 +397,7 @@
         '<div class="rv-card__body">' +
           '<div class="rv-card__top">' +
             '<span class="rv-stars" aria-label="별점 ' + r.rating + '점">' + starsHTML(r.rating) + '</span>' +
-            '<span class="rv-card__rating">' + r.rating + '.0</span>' +
+            '<span class="rv-card__rating">' + r.rating + '점</span>' +
           '</div>' +
           '<h4 class="rv-card__title">' + esc(r.book_title) + '</h4>' +
           (r.book_author ? '<p class="rv-card__author">' + esc(r.book_author) + '</p>' : '') +
