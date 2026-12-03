@@ -2,7 +2,7 @@
 
 날아다니는 스파게티 괴물(FSM)이 3D 육각(헥사고날) 아일랜드에서 스파게티를 먹어치우는 아케이드 게임입니다.
 
-- **플레이**: https://janghoonlee.github.io/fsm-spaghetti-3d/
+- **플레이**: https://fsmbookclub.github.io/game/
 - **로컬 실행**: `fsm-spaghetti-3d.html` 파일을 브라우저로 열면 인터넷 없이 바로 실행됩니다. (three.js 내장, 외부 요청 0건)
 
 ## 조작
