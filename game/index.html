@@ -978,36 +978,39 @@ window.addEventListener('unhandledrejection', function (e) {
 
   // --- 구름 띠
   (function buildClouds() {
-    var puffGeo = new THREE.SphereGeometry(1, 7, 5);
-    var puffs = [];
-    var bands = [-0.62, -0.28, 0.05, 0.42, 0.72];
+    // 부드러운 구름 띠: 카메라를 향하는 소프트 빌보드(Points) 한 번의 드로우 콜
+    var cloudTex = makeRadialTexture('rgba(255,255,255,0.95)', 'rgba(255,255,255,0)', 128);
+    var bands = [-0.66, -0.30, 0.04, 0.40, 0.72];
+    var count = IS_TOUCH ? 190 : 320;
+    var pos = new Float32Array(count * 3);
+    var col = new Float32Array(count * 3);
+    var n = 0;
     for (var b = 0; b < bands.length; b++) {
-      var n = IS_TOUCH ? 18 : 30;
-      for (var i = 0; i < n; i++) {
-        var lat = bands[b] + pr(-0.07, 0.07);
+      var per = Math.round(count / bands.length);
+      for (var i = 0; i < per; i++) {
+        var lat = bands[b] + pr(-0.075, 0.075);
         var lon = pr(-180, 180);
         var y = Math.sin(lat * Math.PI / 2);
         var rr = Math.sqrt(Math.max(0.001, 1 - y * y));
         var d = new THREE.Vector3(rr * Math.cos(lon * Math.PI / 180), y, rr * Math.sin(lon * Math.PI / 180)).normalize();
-        puffs.push({ d: d, s: pr(0.55, 1.15), alt: pr(0.75, 1.15) });
+        var rad = R + pr(0.55, 0.95);
+        pos[n * 3] = d.x * rad; pos[n * 3 + 1] = d.y * rad; pos[n * 3 + 2] = d.z * rad;
+        var w = pr(0.72, 1);
+        col[n * 3] = w; col[n * 3 + 1] = w; col[n * 3 + 2] = Math.min(1, w * 1.02);
+        n++;
       }
     }
-    var im = new THREE.InstancedMesh(puffGeo, M.cloud, puffs.length);
-    var m4 = new THREE.Matrix4();
-    var q = new THREE.Quaternion();
-    var vp = new THREE.Vector3();
-    var vs = new THREE.Vector3();
-    for (var k = 0; k < puffs.length; k++) {
-      var p = puffs[k];
-      q.setFromUnitVectors(UP, p.d);
-      vp.copy(p.d).multiplyScalar(R + p.alt);
-      vs.set(p.s * 0.95, p.s * 0.26, p.s * 0.62);
-      m4.compose(vp, q, vs);
-      im.setMatrixAt(k, m4);
-    }
-    im.instanceMatrix.needsUpdate = true;
-    im.renderOrder = 2;
-    cloudsGroup.add(im);
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    var mat = new THREE.PointsMaterial({
+      map: cloudTex, size: 2.3, sizeAttenuation: true, vertexColors: true,
+      transparent: true, opacity: 0.52, depthWrite: false, alphaTest: 0.02
+    });
+    var pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false;
+    pts.renderOrder = 2;
+    cloudsGroup.add(pts);
   })();
 
   // --- 대기권 글로우
