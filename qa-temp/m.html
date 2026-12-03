@@ -9,8 +9,9 @@
 </style>
 </head>
 <body>
-<div inert><iframe id="frame" src="/?m=1" title="mobile 390x844"></iframe></div>
+<div inert><iframe id="frame" title="mobile 390x844"></iframe></div>
 <script>
+  document.getElementById('frame').src = '/?m=' + Date.now();
   window.__scrollTo = function (sel, pad) {
     var f = document.getElementById('frame'), w = f.contentWindow, d = f.contentDocument;
     var el = sel ? d.querySelector(sel) : null;
