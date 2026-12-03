@@ -6,7 +6,7 @@
 <title>날아다니는 스파게티 괴물교 독서회 · FSM Book Club</title>
 <meta name="description" content="날아다니는 스파게티 괴물교 독서회(FSM Book Club) 선언문과 모임 안내. 매월 마지막 주 일요일 16:00 ~ 18:00.">
 <link rel="stylesheet" href="assets/reviews.css?v=20261202e">
-<link rel="stylesheet" href="assets/apply.css?v=20261203g">
+<link rel="stylesheet" href="assets/apply.css?v=20261203h">
 <style>
   :root{
     --wheat:#f6e7c4;
@@ -18,6 +18,9 @@
     --line:#eadfc7;
   }
   *{box-sizing:border-box;}
+  /* 상단 띠(nav)가 덮지 않도록 목차 링크 이동 위치를 띄웁니다 */
+  section[id], div[id]{scroll-margin-top:56px;}
+  @media (max-width:640px){ section[id], div[id]{scroll-margin-top:96px;} }
   html{scroll-behavior:smooth;}
   body{
     margin:0;
