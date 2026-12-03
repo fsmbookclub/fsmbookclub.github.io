@@ -13,11 +13,14 @@
 
 var KAKAO_OPENCHAT_URL = "";
 
+/* 알림을 받을 메일 주소. FormSubmit에서 'Activate Form'을 한 번 누르면
+   이 주소로 신청서가 바로 도착합니다. 활성화 메일에 적힌 해시값을 쓰면
+   페이지 소스에 주소 대신 그 값을 넣을 수도 있습니다. */
 var NOTIFY_EMAIL = "onthestage95@naver.com";
 var INSTAGRAM_DM_URL = "https://ig.me/m/fsmbookclub";
 var APPLY_STORE_KEY = "fsm.apply.submissions";
 var APPLY_MAX_KEEP = 10;
-var APPLY_TIMEOUT_MS = 15000;
+var APPLY_TIMEOUT_MS = 30000;
 
 (function () {
   "use strict";
@@ -243,12 +246,16 @@ var APPLY_TIMEOUT_MS = 15000;
 
     send(record)
       .then(function (res) {
-        var ok = res.ok && String(res.body && res.body.success).toLowerCase() === "true";
-        if (ok) {
+        var body = res.body || {};
+        var okFlag = String(body.success).toLowerCase() === "true";
+        var msg = String(body.message || "");
+        /* 폼이 아직 활성화 전이어도 신청서는 접수되어 보관됩니다. */
+        var pending = res.ok && /activ/i.test(msg);
+        if (okFlag || pending) {
           showDone(record);
           return;
         }
-        throw new Error("formservice " + res.status);
+        throw new Error("formservice " + res.status + " " + msg);
       })
       .catch(function () {
         setMsg(
