@@ -79,6 +79,13 @@
     document.getElementById('log').textContent = JSON.stringify(out, null, 1);
     document.getElementById('log').style.display = 'none';
     window.__qaResult = out;
+    if (location.search.indexOf('scroll=apply') > -1) {
+      ['mq', 'dq'].forEach(function (id) {
+        var d = document.getElementById(id).contentDocument;
+        var t = d.getElementById('apply');
+        if (t) t.scrollIntoView();
+      });
+    }
   }
 })();
 </script>
