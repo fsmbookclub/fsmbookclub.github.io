@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>QA mobile</title>
+<style>
+  html,body{margin:0;background:#bbb;}
+  #frame{width:390px;height:844px;border:0;display:block;background:#fff;}
+</style>
+</head>
+<body>
+<div inert><iframe id="frame" src="/?m=1" title="mobile 390x844"></iframe></div>
+<script>
+  window.__scrollTo = function (sel, pad) {
+    var f = document.getElementById('frame'), w = f.contentWindow, d = f.contentDocument;
+    var el = sel ? d.querySelector(sel) : null;
+    var y = el ? (el.getBoundingClientRect().top + w.scrollY - (pad || 0)) : 0;
+    w.scrollTo(0, y);
+    return { y: y, navH: d.querySelector('nav').getBoundingClientRect().height, docH: d.documentElement.scrollHeight };
+  };
+  window.__scrollBy = function (px) { var f = document.getElementById('frame'); f.contentWindow.scrollBy(0, px); return f.contentWindow.scrollY; };
+</script>
+</body>
+</html>
