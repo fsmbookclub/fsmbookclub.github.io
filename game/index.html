@@ -1538,7 +1538,23 @@ window.addEventListener('unhandledrejection', function (e) {
   // ---------------------------------------------------------------- loop
   var last = 0;
   var hudClock = 0;
-  var perfState = 0, perfT = 0, perfN = 0;
+  var perfT = 0, perfN = 0, qualityLevel = 0;
+
+  function degradeQuality(level) {
+    qualityLevel = level;
+    if (level === 1) {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1) * 0.75);
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1) * 0.6);
+    renderer.shadowMap.enabled = false;
+    sun.castShadow = false;
+    scene.traverse(function (o) {
+      if (!o.material) return;
+      if (Array.isArray(o.material)) o.material.forEach(function (m) { m.needsUpdate = true; });
+      else o.material.needsUpdate = true;
+    });
+  }
   function frame(ts) {
     requestAnimationFrame(frame);
     if (!last) last = ts;
@@ -1547,15 +1563,13 @@ window.addEventListener('unhandledrejection', function (e) {
     last = ts;
     if (dt <= 0) return;
 
-    // 성능이 낮은 PC를 위한 자동 해상도 하향 (최초 3초만 판단)
-    if (perfState === 0) {
-      perfT += raw; perfN++;
-      if (perfT > 3) {
-        perfState = 1;
-        if (perfN / perfT < 34) {
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1) * 0.75);
-        }
-      }
+    // 성능이 낮은 PC를 위한 자동 화질 하향 (2.5초 구간마다 판단)
+    perfT += raw; perfN++;
+    if (perfT > 2.5) {
+      var fpsNow = perfN / perfT;
+      perfT = 0; perfN = 0;
+      if (qualityLevel === 0 && fpsNow < 30) degradeQuality(1);
+      else if (qualityLevel === 1 && fpsNow < 18) degradeQuality(2);
     }
 
     if (state.mode === 'playing') {
