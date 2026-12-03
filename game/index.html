@@ -517,11 +517,11 @@ window.addEventListener('unhandledrejection', function (e) {
     creamB: mat(0xdcb877, 0.78),
     basil: mat(0x6f9f45, 0.8),
     basilB: mat(0x5f8e3c, 0.82),
-    lava: mat(0x7e2417, 0.5, 0, 0xff3a0f, 0.55),
+    lava: mat(0x6e1d12, 0.5, 0, 0xff3a0f, 0.6),
     rim: mat(0xb9824c, 0.95),
     rock: mat(0x54392a, 0.98),
-    cheese: mat(0xe2a83c, 0.4, 0.05, 0x6b4400, 0.28),
-    cheeseHole: mat(0xb97f22, 0.9)
+    cheese: mat(0xf2b842, 0.38, 0.05, 0x4a2e00, 0.2),
+    cheeseHole: mat(0xc48a24, 0.9)
   };
 
   (function buildMap() {
@@ -594,11 +594,11 @@ window.addEventListener('unhandledrejection', function (e) {
       var idx = (Math.random() * candidates.length) | 0;
       var t = candidates.splice(idx, 1)[0];
       var g = new THREE.Group();
-      var base = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.56, 0.5, 10), M.cheese);
+      var base = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.58, 0.5, 12), M.cheese);
       base.position.y = 0.25;
-      var mid = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.46, 0.9, 10), M.cheese);
+      var mid = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.52, 0.9, 12), M.cheese);
       mid.position.y = 0.95;
-      var top = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.38, 0.45, 10), M.cheese);
+      var top = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.46, 0.45, 12), M.cheese);
       top.position.y = 1.62;
       base.castShadow = mid.castShadow = top.castShadow = true;
       base.receiveShadow = mid.receiveShadow = top.receiveShadow = true;
@@ -654,7 +654,7 @@ window.addEventListener('unhandledrejection', function (e) {
   var playerGroup = new THREE.Group();
   var bodyPivot = new THREE.Group();
   playerGroup.add(bodyPivot);
-  playerGroup.scale.setScalar(1.5);
+  playerGroup.scale.setScalar(1.62);
   scene.add(playerGroup);
 
   // soft ground shadow + warm aura so the monster reads clearly from above
@@ -698,10 +698,10 @@ window.addEventListener('unhandledrejection', function (e) {
         ));
       }
       var curve = new THREE.CatmullRomCurve3(pts);
-      var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 34, 0.058, 6, false), i % 2 ? noodleMat : noodleMat2);
+      var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 34, 0.075, 6, false), i % 2 ? noodleMat : noodleMat2);
       tube.castShadow = true;
       tube.receiveShadow = true;
-      tube.visible = i < 4;
+      tube.visible = i < 5;
       bodyPivot.add(tube);
       strands.push(tube);
     }
@@ -754,10 +754,10 @@ window.addEventListener('unhandledrejection', function (e) {
   // noodle trails behind
   var trails = [];
   (function buildTrails() {
-    var geo = new THREE.SphereGeometry(0.072, 8, 6);
+    var geo = new THREE.SphereGeometry(0.085, 8, 6);
     for (var s = 0; s < 2; s++) {
       var beads = [];
-      for (var i = 0; i < 11; i++) {
+      for (var i = 0; i < 13; i++) {
         var m = new THREE.Mesh(geo, s ? noodleMat2 : noodleMat);
         m.castShadow = true;
         scene.add(m);
@@ -843,11 +843,11 @@ window.addEventListener('unhandledrejection', function (e) {
     ring.position.y = -0.22;
     g.add(ring);
     var spr = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: glowTex, color: 0xffe066, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending
+      map: glowTex, color: 0xffe066, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending
     }));
-    spr.scale.set(2.6, 2.6, 1);
+    spr.scale.set(1.9, 1.9, 1);
     g.add(spr);
-    var light = new THREE.PointLight(0xffcf5a, 0.8, 5);
+    var light = new THREE.PointLight(0xffcf5a, 0.45, 4);
     g.add(light);
     g.userData.ring = ring;
     return g;
@@ -1278,7 +1278,7 @@ window.addEventListener('unhandledrejection', function (e) {
     // growth
     player.grow = clamp(state.eaten / 26, 0, 1);
     player.chomp = 0.26;
-    var showN = Math.min(player.strands.length, 4 + Math.floor(state.eaten / 4));
+    var showN = Math.min(player.strands.length, 5 + Math.floor(state.eaten / 4));
     for (var i = 0; i < player.strands.length; i++) player.strands[i].visible = i < showN;
     els.combo.classList.add('pop');
     setTimeout(function () { els.combo.classList.remove('pop'); }, 90);
@@ -1286,6 +1286,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
   function hurt(tile) {
     if (state.invuln > 0) return;
+    state.lastHurt = { t: round1(state.elapsed), x: round1(player.pos.x), z: round1(player.pos.z), key: worldToKey(player.pos.x, player.pos.z), lava: !!tile };
     state.time -= 3;
     state.combo = 0;
     state.comboTimer = 0;
@@ -1487,7 +1488,7 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   function updateCamera(dt) {
-    var targetPos = new THREE.Vector3(player.pos.x * 0.55, 12.9, player.pos.z * 0.55 + 9.9);
+    var targetPos = new THREE.Vector3(player.pos.x * 0.55, 14.6, player.pos.z * 0.55 + 11.4);
     // keep full island in view when near the centre
     camera.position.lerp(targetPos, 1 - Math.exp(-3.2 * dt));
     if (state.shake > 0) {
@@ -1585,7 +1586,7 @@ window.addEventListener('unhandledrejection', function (e) {
   state.mode = 'ready';
   // show the monster on the title screen with a few floating noodles
   for (var si = 0; si < 6; si++) spawnItem('spag');
-  camera.position.set(0, 12.9, 11.9);
+  camera.position.set(0, 14.6, 12.9);
   updateHud();
   requestAnimationFrame(frame);
 
@@ -1593,6 +1594,9 @@ window.addEventListener('unhandledrejection', function (e) {
   window.FSM = {
     state: state,
     player: player,
+    scene: scene,
+    map: map,
+    lava: lava,
     start: startGame,
     eat: function (n) { for (var i = 0; i < n; i++) { var it = items.filter(function (x) { return x.active; })[0]; if (it) eatItem(it); } },
     boost: tryBoost,
