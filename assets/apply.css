@@ -1,0 +1,61 @@
+/* ============================================================
+   FSM Book Club · 입교 신청 (신청하기 탭)
+   선언문 페이지의 팔레트(wheat/sauce/deep/noodle)를 그대로 씁니다.
+   ============================================================ */
+
+/* 내비게이션 강조 탭 */
+nav a.nav-pill{
+  background:var(--wheat);color:var(--deep);
+  padding:5px 12px;margin:5px 0;border-radius:999px;
+}
+nav a.nav-pill:hover{background:#fdf3dc;text-decoration:none;}
+nav li.nav-li-pill{display:flex;align-items:center;}
+
+/* 히어로 신청 버튼 */
+.hero-cta{margin:26px 0 0;}
+
+/* ---------- 신청 섹션 ---------- */
+.ap-wrap{display:grid;gap:16px;margin-top:20px;}
+@media (min-width:780px){
+  .ap-wrap{grid-template-columns:minmax(0,1fr) 290px;align-items:start;}
+}
+.ap-form{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:22px 22px 18px;
+}
+.ap-form .rv-field:last-of-type{margin-bottom:10px;}
+.ap-form .btn-block{margin-top:4px;}
+.ap-consent{
+  margin:0 0 14px;font-size:.76rem;line-height:1.6;color:var(--muted);
+}
+.ap-hp{
+  position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;
+}
+
+.ap-aside{background:var(--wheat);border-radius:12px;padding:20px 22px;}
+.ap-aside h4{margin:0 0 12px;font-size:.95rem;color:var(--deep);}
+.ap-aside ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;}
+.ap-aside li{font-size:.88rem;line-height:1.6;color:#4f3b2e;}
+.ap-aside li b{display:block;font-size:.86rem;color:var(--sauce);margin-bottom:1px;}
+.ap-aside .ap-privacy{
+  margin:14px 0 0;padding-top:12px;border-top:1px solid #e3cf9f;
+  font-size:.76rem;color:#6b5445;line-height:1.6;
+}
+
+/* ---------- 접수 완료 카드 ---------- */
+.ap-done{
+  background:#fff;border:1px solid var(--line);
+  border-left:4px solid var(--sauce);border-radius:0 12px 12px 0;
+  padding:22px;
+}
+.ap-done h4{margin:0 0 6px;font-size:1.1rem;color:var(--deep);}
+.ap-done .ap-lead{margin:0 0 16px;font-size:.94rem;color:#3c281d;}
+.ap-done dl{
+  margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);
+  gap:6px 12px;font-size:.86rem;
+}
+.ap-done dt{color:var(--muted);font-weight:600;white-space:nowrap;}
+.ap-done dd{margin:0;color:var(--deep);word-break:break-all;}
+.ap-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}
+.ap-actions .btn{flex:1 1 180px;}
+.ap-note{margin:0;font-size:.78rem;color:var(--muted);line-height:1.65;}
