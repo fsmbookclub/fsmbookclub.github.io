@@ -681,7 +681,7 @@ window.addEventListener('unhandledrejection', function (e) {
   var playerGroup = new THREE.Group();
   var bodyPivot = new THREE.Group();
   playerGroup.add(bodyPivot);
-  playerGroup.scale.setScalar(1.62);
+  playerGroup.scale.setScalar(1.85);
   scene.add(playerGroup);
 
   // soft ground shadow + warm aura so the monster reads clearly from above
@@ -698,9 +698,9 @@ window.addEventListener('unhandledrejection', function (e) {
   auraSprite.scale.set(3.4, 3.4, 1);
   playerGroup.add(auraSprite);
 
-  var noodleMat = mat(0xf2cd82, 0.5, 0.0, 0x2a1800, 0.14);
-  var noodleMat2 = mat(0xffdc9a, 0.52, 0.0, 0x2a1800, 0.1);
-  var coreMat = mat(0xd9ab55, 0.66);
+  var noodleMat = mat(0xe8a33a, 0.5, 0.0, 0x2a1500, 0.16);
+  var noodleMat2 = mat(0xf5c25c, 0.52, 0.0, 0x2a1500, 0.12);
+  var coreMat = mat(0xcf8b32, 0.66);
   var meatMat = mat(0x74391c, 0.95);
   var meatMat2 = mat(0x8d4a26, 0.95);
   var eyeWhiteMat = mat(0xfffdf2, 0.35);
@@ -870,7 +870,7 @@ window.addEventListener('unhandledrejection', function (e) {
     ring.position.y = -0.22;
     g.add(ring);
     var spr = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: glowTex, color: 0xffd24a, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending
+      map: glowTex, color: 0xffd24a, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending
     }));
     spr.scale.set(1.5, 1.5, 1);
     g.add(spr);
