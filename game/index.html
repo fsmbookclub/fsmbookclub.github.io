@@ -1546,6 +1546,7 @@ window.addEventListener('unhandledrejection', function (e) {
   function tryBoost() {
     if (state.mode !== 'playing') return;
     if (state.boost < CFG.boostCost) return;
+    boostCount++;
     state.boost -= CFG.boostCost;
     state.dashing = 0.42;
     Sfx.boost();
@@ -1553,6 +1554,7 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   var tmpV = new THREE.Vector3();
+  var boostCount = 0;
 
   function addScore(base, kind) {
     var m = mult();
@@ -1961,6 +1963,7 @@ window.addEventListener('unhandledrejection', function (e) {
     start: startGame,
     eat: function (n) { for (var i = 0; i < n; i++) { var it = items.filter(function (x) { return x.active; })[0]; if (it) eatItem(it); } },
     boost: tryBoost,
+    boosts: function () { return boostCount; },
     stick: stick,
     isTouch: IS_TOUCH,
     itemCount: function () { return items.filter(function (x) { return x.active; }).length; }
