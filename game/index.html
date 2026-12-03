@@ -2,10 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <title>FSM: 스파게티 스카이 — 3D 헥사고날 게임</title>
 <meta name="description" content="날아다니는 스파게티 괴물이 3D 육각 아일랜드에서 스파게티를 먹어치우는 아케이드 게임" />
 <meta name="theme-color" content="#1a1030" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8D%9D%3C/text%3E%3C/svg%3E" />
 <script>
 /* 오류 수집 (콘솔 에러 0건 검증용, 동작에는 영향 없음) */
@@ -26,14 +30,20 @@ window.addEventListener('unhandledrejection', function (e) {
     --ink: #2a1730;
     --panel: rgba(36, 20, 46, 0.55);
     --panel-line: rgba(255, 224, 170, 0.28);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%;
     overflow: hidden; background: #1a1030; color: var(--cream);
     font-family: "Trebuchet MS", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
-    user-select: none;
+    -webkit-user-select: none; user-select: none;
+    overscroll-behavior: none;
+    touch-action: manipulation;
   }
   #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 
@@ -111,13 +121,98 @@ window.addEventListener('unhandledrejection', function (e) {
     box-shadow: 0 1px 0 rgba(0,0,0,0.35);
   }
 
+  /* ---------------- touch UI ---------------- */
+  .touchOnly { display: none !important; }
+  body.touch #topBtns { display: flex !important; }
+  body.touch #touchControls { display: block !important; }
+  body.touch .keys.touchOnly { display: flex !important; }
+  body.touch .deskOnly { display: none !important; }
+  body.touch #hints { display: none; }
+  body.touch.nopad #touchControls { display: none !important; }
+  body.touch #boostLabel kbd, body.touch #muteTag { display: none; }
+  body.touch #boostLabel { justify-content: center; }
+  body.touch #boostWrap {
+    top: calc(74px + var(--safe-top)); bottom: auto; width: min(50vw, 224px);
+    padding: 6px 12px 8px; border-radius: 12px;
+  }
+  body.touch .boostbar { height: 9px; margin-top: 4px; }
+  body.touch #comboPanel { top: calc(118px + var(--safe-top)); right: calc(12px + var(--safe-right)); }
+
+  #topBtns {
+    position: absolute; top: calc(10px + var(--safe-top)); right: calc(10px + var(--safe-right));
+    flex-direction: column; gap: 8px; pointer-events: none;
+  }
+  .iconBtn {
+    pointer-events: auto; touch-action: manipulation; -webkit-appearance: none; appearance: none;
+    width: 46px; height: 46px; padding: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px; line-height: 1; color: #ffe9bf;
+    background: linear-gradient(180deg, rgba(52, 30, 60, 0.92), rgba(28, 15, 36, 0.9));
+    border: 1px solid rgba(255, 226, 170, 0.36);
+    box-shadow: 0 6px 16px rgba(20, 8, 30, 0.4), inset 0 1px 0 rgba(255,255,255,0.14);
+    transition: transform .08s ease, background .12s ease;
+  }
+  .iconBtn:active { transform: scale(0.93); }
+  .iconBtn.off { color: rgba(255, 233, 191, 0.45); }
+
+  #touchControls { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+  #stickZone {
+    position: absolute; pointer-events: auto; touch-action: none;
+    left: calc(8px + var(--safe-left)); bottom: calc(12px + var(--safe-bottom));
+    width: 158px; height: 158px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #stickBase {
+    position: relative; width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 38%, rgba(66, 40, 78, 0.5), rgba(22, 11, 30, 0.7) 72%);
+    border: 2px solid rgba(255, 226, 170, 0.32);
+    box-shadow: 0 10px 26px rgba(10, 4, 16, 0.35), inset 0 2px 10px rgba(0,0,0,0.35);
+  }
+  #stickBase::after {
+    content: ''; position: absolute; inset: 20px; border-radius: 50%;
+    border: 1px dashed rgba(255, 226, 170, 0.18);
+  }
+  #stickKnob {
+    position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #fff1c8, #ffb64a 62%, #e0831d);
+    box-shadow: 0 6px 16px rgba(255, 150, 40, 0.4), inset 0 2px 0 rgba(255,255,255,0.55);
+    will-change: transform;
+  }
+  #boostBtn {
+    position: absolute; pointer-events: auto; touch-action: none; -webkit-appearance: none; appearance: none;
+    right: calc(12px + var(--safe-right)); bottom: calc(22px + var(--safe-bottom));
+    width: 114px; height: 114px; border-radius: 50%; padding: 0;
+    border: 3px solid rgba(255, 240, 190, 0.55);
+    font-family: inherit; font-size: 20px; font-weight: 900; letter-spacing: 0.04em; color: #3a1404;
+    background: radial-gradient(circle at 38% 30%, #fff2b0, #ffc247 55%, #ff8f2e);
+    box-shadow: 0 10px 0 #a94a17, 0 16px 30px rgba(255, 130, 40, 0.45), inset 0 3px 0 rgba(255,255,255,0.6);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .06s ease, box-shadow .06s ease;
+  }
+  #boostBtn::before {
+    content: ''; position: absolute; inset: -9px; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(#7be0ff var(--deg, 360deg), rgba(255, 255, 255, 0.14) 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  }
+  #boostBtn.pressed, #boostBtn:active {
+    transform: translateY(6px);
+    box-shadow: 0 4px 0 #a94a17, 0 8px 18px rgba(255, 130, 40, 0.4), inset 0 3px 0 rgba(255,255,255,0.6);
+  }
+  #boostBtn.low { filter: saturate(0.55) brightness(0.85); }
+  #boostBtn.ready { animation: glow 1.3s ease-in-out infinite; }
+
   /* ---------------- overlays ---------------- */
   .overlay {
     position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
     background: radial-gradient(1100px 680px at 50% 42%, rgba(24, 10, 32, 0.66), rgba(10, 5, 16, 0.93) 70%);
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: calc(14px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
+    touch-action: pan-y;
   }
   .overlay.hidden { display: none; }
-  .card { width: min(680px, 92vw); text-align: center; padding: 8px 20px; }
+  .card { width: min(680px, 92vw); text-align: center; padding: 8px 20px; margin: auto; }
   .eyebrow { font-size: 12px; letter-spacing: 0.34em; font-weight: 800; color: rgba(255, 208, 130, 0.8); text-transform: uppercase; }
   h1 {
     margin: 12px 0 4px; font-size: clamp(46px, 8vw, 86px); line-height: 0.94; letter-spacing: -0.03em; font-weight: 900;
@@ -131,13 +226,15 @@ window.addEventListener('unhandledrejection', function (e) {
     text-shadow: 0 2px 10px rgba(10, 4, 16, 0.85); }
   .keys { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: center; margin: 22px auto 0; font-size: 13px; color: rgba(255, 240, 214, 0.9); }
   .keys span { display: inline-flex; align-items: center; gap: 6px; }
+  .keys .pad { font-size: 18px; line-height: 1; }
   .btn {
-    pointer-events: auto; cursor: pointer; margin-top: 28px; display: inline-flex; align-items: center; gap: 10px;
+    pointer-events: auto; cursor: pointer; margin-top: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     padding: 15px 34px; border: 0; border-radius: 999px; font-family: inherit; font-size: 18px; font-weight: 900;
     letter-spacing: 0.02em; color: #3a1404;
     background: linear-gradient(180deg, #ffe98f, #ffb545 60%, #ff8f2e);
     box-shadow: 0 8px 0 #b3541a, 0 18px 34px rgba(255, 130, 40, 0.45), inset 0 2px 0 rgba(255,255,255,0.6);
     transition: transform .08s ease, box-shadow .08s ease;
+    touch-action: manipulation;
   }
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #b3541a, 0 8px 18px rgba(255, 130, 40, 0.4), inset 0 2px 0 rgba(255,255,255,0.6); }
@@ -171,18 +268,39 @@ window.addEventListener('unhandledrejection', function (e) {
 
   @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
-  @keyframes glow { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.45); } }
+  @keyframes glow { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
 
   @media (max-width: 720px) {
-    #scorePanel { left: 12px; top: 12px; min-width: 0; padding: 8px 12px 9px; }
-    #score { font-size: 28px; }
-    #comboPanel { right: 12px; top: 12px; min-width: 0; padding: 8px 12px 9px; }
-    #combo { font-size: 22px; }
-    #timePanel { top: 12px; width: 132px; padding: 8px 10px 9px; }
-    #time { font-size: 22px; }
-    #boostWrap { width: 78vw; bottom: 46px; }
+    #scorePanel { left: calc(8px + var(--safe-left)); top: calc(8px + var(--safe-top)); min-width: 0; padding: 7px 11px 8px; }
+    #score { font-size: 27px; }
+    #best { font-size: 10px; margin-top: 1px; }
+    #timePanel { top: calc(8px + var(--safe-top)); width: 128px; padding: 7px 9px 8px; }
+    #time { font-size: 21px; }
+    #comboPanel { right: calc(8px + var(--safe-right)); top: calc(116px + var(--safe-top)); min-width: 0; padding: 7px 11px 8px; }
+    #combo { font-size: 21px; }
+    #fever { font-size: 9px; }
+    #boostWrap { width: 76vw; bottom: calc(168px + var(--safe-bottom)); }
     #hints { font-size: 10px; bottom: 12px; white-space: normal; text-align: center; width: 92vw; }
     .keys { font-size: 12px; gap: 8px 12px; }
+    body.touch #boostWrap { bottom: auto; top: calc(70px + var(--safe-top)); width: min(56vw, 210px); }
+    .btn { width: min(86vw, 340px); padding: 17px 22px; font-size: 20px; min-height: 60px; margin-top: 24px; }
+    h1 { font-size: clamp(42px, 13vw, 64px); }
+    .desc { font-size: 13px; line-height: 1.6; margin-top: 11px; }
+    .stat { min-width: 104px; padding: 10px 16px; }
+    .stat b { font-size: 25px; }
+  }
+
+  @media (max-height: 520px) {
+    h1 { font-size: clamp(34px, 9vh, 54px); margin-top: 8px; }
+    .desc { display: none; }
+    .keys { margin-top: 12px; }
+    .btn { margin-top: 16px; padding: 13px 26px; min-height: 52px; }
+    .tip, .credits { display: none; }
+    #stickZone { width: 132px; height: 132px; }
+    #stickBase { width: 104px; height: 104px; }
+    #stickKnob { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+    #boostBtn { width: 96px; height: 96px; font-size: 17px; }
+    body.touch #comboPanel { top: calc(112px + var(--safe-top)); }
   }
 </style>
 </head>
@@ -217,6 +335,18 @@ window.addEventListener('unhandledrejection', function (e) {
     <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동 ·
     <kbd>SPACE</kbd> 부스트 · <kbd>R</kbd> 재시작 · <kbd>M</kbd> 소리
   </div>
+
+  <div id="topBtns" class="touchOnly">
+    <button class="iconBtn" id="muteBtn" type="button" aria-label="소리 켜기/끄기" title="소리">🔊</button>
+    <button class="iconBtn" id="padBtn" type="button" aria-label="터치 조작 보이기/숨기기" title="터치 조작">🎮</button>
+  </div>
+</div>
+
+<div id="touchControls" class="touchOnly">
+  <div id="stickZone" aria-label="이동 스틱" role="application">
+    <div id="stickBase"><i id="stickKnob"></i></div>
+  </div>
+  <button id="boostBtn" type="button" aria-label="부스트">BOOST</button>
 </div>
 
 <div id="flash"></div>
@@ -232,13 +362,17 @@ window.addEventListener('unhandledrejection', function (e) {
       60초 안에 스파게티를 후루룩 삼키고, 미트볼과 황금 파마산을 챙겨라.<br />
       토마토 소스 용암과 포크를 조심하고, 부스트로 콤보를 이어 붙여라!
     </div>
-    <div class="keys">
+    <div class="keys deskOnly">
       <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 비행</span>
       <span><kbd>SPACE</kbd> 면발 부스트</span>
       <span><kbd>R</kbd> 재시작</span>
       <span><kbd>M</kbd> 소리</span>
     </div>
-    <button class="btn" id="startBtn">게임 시작 <span style="font-size:15px;opacity:.75">Enter</span></button>
+    <div class="keys touchOnly">
+      <span><span class="pad">🕹️</span> 왼쪽 스틱으로 비행</span>
+      <span><span class="pad">🍝</span> BOOST 버튼으로 부스트</span>
+    </div>
+    <button class="btn" id="startBtn">게임 시작 <span class="deskOnly" style="font-size:15px;opacity:.75">Enter</span></button>
     <div class="tip">스파게티 <b>+100</b> · 미트볼 <b>+300 &amp; 시간 +3초</b> · 황금 파마산 <b>피버 &amp; 자석</b></div>
     <div class="credits">FSM BOOK CLUB · fsmbookclub.github.io</div>
   </div>
@@ -254,7 +388,7 @@ window.addEventListener('unhandledrejection', function (e) {
       <div class="stat"><span class="label">Slurped</span><b id="overEaten">0</b></div>
     </div>
     <div class="ribbon" id="overRibbon">NEW RECORD</div>
-    <div><button class="btn" id="againBtn">다시 먹기 <span style="font-size:15px;opacity:.75">R</span></button></div>
+    <div><button class="btn" id="againBtn">다시 먹기 <span class="deskOnly" style="font-size:15px;opacity:.75">R</span></button></div>
     <div class="tip"><b>Space</b> 부스트로 용암을 뛰어넘고, 콤보를 끊지 마세요.</div>
   </div>
 </div>
@@ -300,6 +434,20 @@ window.addEventListener('unhandledrejection', function (e) {
   function rand(a, b) { return a + Math.random() * (b - a); }
   function pick(arr) { return arr[(Math.random() * arr.length) | 0]; }
   function round1(v) { return Math.round(v * 10) / 10; }
+
+  // ---------------------------------------------------------------- device
+  // 터치 기기(또는 작은 화면)면 가상 조이스틱·부스트 버튼을 자동 표시.
+  // ?touch=1 / ?touch=0 으로 강제할 수 있다.
+  var TOUCH_PARAM = (function () {
+    var m = /[?&]touch=(0|1)/.exec(location.search);
+    return m ? m[1] : null;
+  })();
+  var IS_TOUCH = TOUCH_PARAM === '1' || (TOUCH_PARAM !== '0' && (
+    (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+    (navigator.maxTouchPoints || 0) > 0 ||
+    'ontouchstart' in window
+  ));
+  if (IS_TOUCH) D.body.classList.add('touch');
 
   // ---------------------------------------------------------------- audio
   var Sfx = (function () {
@@ -401,13 +549,19 @@ window.addEventListener('unhandledrejection', function (e) {
     $('nogl').style.display = 'flex';
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   var QPARAM = (function () {
     var m = /[?&]q=(low|mid|high)/.exec(location.search);
     return m ? m[1] : null;
   })();
-  if (QPARAM === 'low') renderer.setPixelRatio(0.5);
-  else if (QPARAM === 'mid') renderer.setPixelRatio(0.8);
+  var qualityScale = 1;
+  function applyPixelRatio() {
+    var r;
+    if (QPARAM === 'low') r = 0.5;
+    else if (QPARAM === 'mid') r = 0.8;
+    else r = Math.min(window.devicePixelRatio || 1, 2) * qualityScale; // 모바일 GPU 보호: 최대 2배
+    renderer.setPixelRatio(Math.max(0.35, r));
+  }
+  applyPixelRatio();
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputEncoding = THREE.LinearEncoding;
   renderer.toneMapping = THREE.NoToneMapping;
@@ -416,6 +570,28 @@ window.addEventListener('unhandledrejection', function (e) {
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 220);
+
+  // 세로 화면에서도 섬 좌우가 잘리지 않도록 FOV·카메라 거리 자동 보정
+  var CAM_Y = 14.6, CAM_Z = 11.4, CAM_LOOK_Y = 1.0;
+  var camFit = 1;
+  function fitCamera() {
+    var w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
+    var aspect = w / h;
+    var fov = 52;
+    if (aspect < 1.15) fov = 52 + clamp((1.15 - aspect) * 40, 0, 26);
+    camera.aspect = aspect;
+    camera.fov = fov;
+    var vf = Math.tan((fov * Math.PI) / 360);
+    var dist = Math.hypot(CAM_Y - CAM_LOOK_Y, CAM_Z);
+    var visHalfW = dist * vf * aspect;
+    var visHalfH = dist * vf;
+    var needW = 11.9;  // 섬 반폭(약 10.4)보다 살짝 여유
+    var needH = 10.2;  // 섬 반깊이(약 9)
+    var fit = Math.max(needW / Math.max(0.001, visHalfW), needH / Math.max(0.001, visHalfH));
+    camFit = clamp(fit, 1, 3.4);
+    camera.updateProjectionMatrix();
+  }
+  fitCamera();
 
   // sky gradient background (canvas texture — works offline)
   (function () {
@@ -443,7 +619,7 @@ window.addEventListener('unhandledrejection', function (e) {
   var sun = new THREE.DirectionalLight(0xfff1d4, 0.95);
   sun.position.set(10, 17, 8);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(IS_TOUCH ? 512 : 1024, IS_TOUCH ? 512 : 1024);
   sun.shadow.camera.left = -14;
   sun.shadow.camera.right = 14;
   sun.shadow.camera.top = 14;
@@ -1103,6 +1279,7 @@ window.addEventListener('unhandledrejection', function (e) {
     score: $('score'), best: $('best'), time: $('time'), timefill: $('timefill'),
     combo: $('combo'), boostfill: $('boostfill'), boostWrap: $('boostWrap'),
     muteTag: $('muteTag'), toast: $('toast'), flash: $('flash'),
+    muteBtn: $('muteBtn'), padBtn: $('padBtn'), boostBtn: $('boostBtn'),
     start: $('startOverlay'), over: $('overOverlay'),
     overScore: $('overScore'), overBest: $('overBest'), overEaten: $('overEaten'),
     overRibbon: $('overRibbon'), overEyebrow: $('overEyebrow')
@@ -1122,6 +1299,16 @@ window.addEventListener('unhandledrejection', function (e) {
     toastTimer = 1.35;
   }
 
+  function toggleMute() {
+    var muted = Sfx.toggle();
+    els.muteTag.textContent = muted ? 'SOUND OFF · M' : 'SOUND ON · M';
+    if (els.muteBtn) {
+      els.muteBtn.textContent = muted ? '🔇' : '🔊';
+      els.muteBtn.classList.toggle('off', muted);
+    }
+    toast(muted ? '소리 끔' : '소리 켬');
+  }
+
   function mult() { return Math.min(6, 1 + Math.floor(state.combo / 4)); }
 
   function updateHud() {
@@ -1135,6 +1322,11 @@ window.addEventListener('unhandledrejection', function (e) {
     setText(els.combo, 'combo', m >= 2 ? ('x' + m + '  ' + state.combo) : ('x1  ' + state.combo));
     els.boostfill.style.width = (clamp(state.boost, 0, 1) * 100).toFixed(1) + '%';
     els.boostWrap.classList.toggle('full', state.boost > 0.99);
+    if (els.boostBtn) {
+      els.boostBtn.style.setProperty('--deg', (clamp(state.boost, 0, 1) * 360).toFixed(0) + 'deg');
+      els.boostBtn.classList.toggle('ready', state.boost > 0.99 && state.mode === 'playing');
+      els.boostBtn.classList.toggle('low', state.mode === 'playing' && state.boost < CFG.boostCost);
+    }
   }
 
   // ---------------------------------------------------------------- input
@@ -1169,9 +1361,7 @@ window.addEventListener('unhandledrejection', function (e) {
     } else if (code === 'KeyR') {
       if (state.mode === 'playing' || state.mode === 'over') { startGame(); }
     } else if (code === 'KeyM') {
-      var muted = Sfx.toggle();
-      els.muteTag.textContent = muted ? 'SOUND OFF · M' : 'SOUND ON · M';
-      toast(muted ? '소리 끔' : '소리 켬');
+      toggleMute();
     } else if (code === 'Enter') {
       if (state.mode === 'ready' || state.mode === 'over') { startGame(); }
     }
@@ -1192,6 +1382,92 @@ window.addEventListener('unhandledrejection', function (e) {
     Sfx.unlock();
     if (state.mode === 'ready' || state.mode === 'over') startGame();
   });
+
+  // ---------------------------------------------------------------- touch input
+  var stick = { x: 0, y: 0, active: false, id: null };
+  var boostHeld = false, boostRepeat = 0;
+
+  function resetStick() {
+    stick.x = 0; stick.y = 0; stick.active = false; stick.id = null;
+    var knob = $('stickKnob');
+    if (knob) knob.style.transform = 'translate(0px, 0px)';
+  }
+
+  (function setupStick() {
+    var zone = $('stickZone'), base = $('stickBase'), knob = $('stickKnob');
+    if (!zone || !base || !knob) return;
+    var cx = 0, cy = 0, radius = 1;
+
+    function start(e) {
+      if (stick.id !== null) return;
+      var r = base.getBoundingClientRect();
+      cx = r.left + r.width / 2;
+      cy = r.top + r.height / 2;
+      radius = Math.max(24, r.width / 2);
+      stick.id = e.pointerId;
+      stick.active = true;
+      try { zone.setPointerCapture(e.pointerId); } catch (err) {}
+      Sfx.unlock();
+      move(e);
+      e.preventDefault();
+    }
+    function move(e) {
+      if (e.pointerId !== stick.id) return;
+      var dx = e.clientX - cx, dy = e.clientY - cy;
+      var len = Math.hypot(dx, dy);
+      var max = radius * 0.82;
+      var k = len > 0.0001 ? Math.min(1, len / max) : 0;
+      var nx = len > 0.0001 ? dx / len : 0;
+      var ny = len > 0.0001 ? dy / len : 0;
+      knob.style.transform = 'translate(' + (nx * max * k).toFixed(1) + 'px, ' + (ny * max * k).toFixed(1) + 'px)';
+      var dead = 0.16;
+      var mag = k <= dead ? 0 : (k - dead) / (1 - dead);
+      stick.x = nx * mag;
+      stick.y = ny * mag;
+      e.preventDefault();
+    }
+    function end(e) {
+      if (stick.id !== null && e.pointerId !== stick.id) return;
+      resetStick();
+    }
+    zone.addEventListener('pointerdown', start);
+    zone.addEventListener('pointermove', move);
+    zone.addEventListener('pointerup', end);
+    zone.addEventListener('pointercancel', end);
+    zone.addEventListener('lostpointercapture', end);
+    zone.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  })();
+
+  (function setupTouchButtons() {
+    var boostBtn = $('boostBtn');
+    if (boostBtn) {
+      boostBtn.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        boostHeld = true;
+        boostRepeat = 0;
+        boostBtn.classList.add('pressed');
+        Sfx.unlock();
+        if (state.mode === 'ready' || state.mode === 'over') { startGame(); return; }
+        tryBoost();
+      });
+      var release = function () { boostHeld = false; boostBtn.classList.remove('pressed'); };
+      boostBtn.addEventListener('pointerup', release);
+      boostBtn.addEventListener('pointercancel', release);
+      boostBtn.addEventListener('pointerleave', release);
+      boostBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
+    if (els.muteBtn) els.muteBtn.addEventListener('click', function () { toggleMute(); });
+    if (els.padBtn) els.padBtn.addEventListener('click', function () {
+      var off = D.body.classList.toggle('nopad');
+      els.padBtn.classList.toggle('off', off);
+      resetStick();
+      boostHeld = false;
+    });
+  })();
+
+  // iOS 핀치 줌·더블탭 확대 방지 (게임 화면에만 적용)
+  window.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  window.addEventListener('pointerdown', function () { Sfx.unlock(); }, { passive: true });
 
   // ---------------------------------------------------------------- game flow
   function resetWorld() {
@@ -1347,11 +1623,13 @@ window.addEventListener('unhandledrejection', function (e) {
 
   // ---------------------------------------------------------------- update
   function updatePlayer(dt) {
-    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-    var iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0) + stick.x;
+    var iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0) + stick.y;
+    var mag = Math.hypot(ix, iz);
+    if (mag > 1) { ix /= mag; iz /= mag; mag = 1; }
     tmpV.set(ix, 0, iz);
-    var moving = tmpV.lengthSq() > 0;
-    if (moving) tmpV.normalize();
+    var moving = mag > 0.02;
+    if (moving) tmpV.normalize().multiplyScalar(mag);
 
     var speed = CFG.maxSpeed * (state.dashing > 0 ? 2.45 : 1) * (state.fever > 0 ? 1.12 : 1);
     var target = tmpV.multiplyScalar(moving ? speed : 0);
@@ -1527,10 +1805,11 @@ window.addEventListener('unhandledrejection', function (e) {
     }
   }
 
+  var camTarget = new THREE.Vector3();
   function updateCamera(dt) {
-    var targetPos = new THREE.Vector3(player.pos.x * 0.55, 14.6, player.pos.z * 0.55 + 11.4);
+    camTarget.set(player.pos.x * 0.55, CAM_Y * camFit, player.pos.z * 0.55 + CAM_Z * camFit);
     // keep full island in view when near the centre
-    camera.position.lerp(targetPos, 1 - Math.exp(-3.2 * dt));
+    camera.position.lerp(camTarget, 1 - Math.exp(-3.2 * dt));
     if (state.shake > 0) {
       state.shake = Math.max(0, state.shake - dt * 1.6);
       camera.position.x += rand(-1, 1) * state.shake * 0.5;
@@ -1551,11 +1830,9 @@ window.addEventListener('unhandledrejection', function (e) {
   function degradeQuality(level) {
     qualityLevel = level;
     if (QPARAM) return;
-    if (level === 1) {
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1) * 0.75);
-      return;
-    }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1) * 0.6);
+    qualityScale = level === 1 ? 0.75 : 0.6;
+    applyPixelRatio();
+    if (level < 2) return;
     renderer.shadowMap.enabled = false;
     sun.castShadow = false;
     scene.traverse(function (o) {
@@ -1594,6 +1871,10 @@ window.addEventListener('unhandledrejection', function (e) {
         if (state.comboTimer <= 0 && state.combo > 0) { state.combo = 0; }
       }
       state.boost = clamp(state.boost + CFG.boostRegen * dt, 0, 1);
+      if (boostHeld) {
+        boostRepeat -= dt;
+        if (boostRepeat <= 0) { tryBoost(); boostRepeat = 0.12; }
+      }
       if (state.invuln > 0) state.invuln -= dt;
       if (state.fever > 0) {
         state.fever -= dt;
@@ -1651,18 +1932,21 @@ window.addEventListener('unhandledrejection', function (e) {
 
   // ---------------------------------------------------------------- boot
   function onResize() {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    fitCamera();
+    applyPixelRatio();
     renderer.setSize(window.innerWidth, window.innerHeight, false);
+    camTarget.set(player.pos.x * 0.55, CAM_Y * camFit, player.pos.z * 0.55 + CAM_Z * camFit);
+    camera.position.copy(camTarget);
   }
   window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', function () { setTimeout(onResize, 150); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
 
   resetWorld();
   state.mode = 'ready';
   // show the monster on the title screen with a few floating noodles
   for (var si = 0; si < 6; si++) spawnItem('spag');
-  camera.position.set(0, 14.6, 12.9);
+  camera.position.set(0, CAM_Y * camFit, 2.4 * 0.55 + CAM_Z * camFit);
   updateHud();
   requestAnimationFrame(frame);
 
@@ -1677,6 +1961,8 @@ window.addEventListener('unhandledrejection', function (e) {
     start: startGame,
     eat: function (n) { for (var i = 0; i < n; i++) { var it = items.filter(function (x) { return x.active; })[0]; if (it) eatItem(it); } },
     boost: tryBoost,
+    stick: stick,
+    isTouch: IS_TOUCH,
     itemCount: function () { return items.filter(function (x) { return x.active; }).length; }
   };
 })();
