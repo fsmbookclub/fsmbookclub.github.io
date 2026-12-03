@@ -287,8 +287,9 @@ window.addEventListener('unhandledrejection', function (e) {
     .btn { width: min(86vw, 340px); padding: 17px 22px; font-size: 20px; min-height: 60px; margin-top: 24px; }
     h1 { font-size: clamp(42px, 13vw, 64px); }
     .desc { font-size: 13px; line-height: 1.6; margin-top: 11px; }
-    .stat { min-width: 104px; padding: 10px 16px; }
-    .stat b { font-size: 25px; }
+    .stat-row { gap: 8px; }
+    .stat { min-width: 0; flex: 1 1 0; padding: 9px 8px; }
+    .stat b { font-size: 23px; }
   }
 
   @media (max-height: 520px) {
@@ -390,7 +391,8 @@ window.addEventListener('unhandledrejection', function (e) {
     </div>
     <div class="ribbon" id="overRibbon">NEW RECORD</div>
     <div><button class="btn" id="againBtn">다시 먹기 <span class="deskOnly" style="font-size:15px;opacity:.75">R</span></button></div>
-    <div class="tip"><b>Space</b> 부스트로 용암을 뛰어넘고, 콤보를 끊지 마세요.</div>
+    <div class="tip deskOnly"><b>Space</b> 부스트로 용암을 뛰어넘고, 콤보를 끊지 마세요.</div>
+    <div class="tip touchOnly"><b>BOOST</b> 버튼으로 용암을 뛰어넘고, 콤보를 끊지 마세요.</div>
   </div>
 </div>
 
