@@ -77,6 +77,7 @@
       };
     });
     document.getElementById('log').textContent = JSON.stringify(out, null, 1);
+    document.getElementById('log').style.display = 'none';
     window.__qaResult = out;
   }
 })();
