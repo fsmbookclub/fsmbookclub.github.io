@@ -737,7 +737,7 @@ window.addEventListener('unhandledrejection', function (e) {
     cheese: mat(0xf2b842, 0.38, 0.05, 0x4a2e00, 0.2),
     cheeseHole: mat(0xc48a24, 0.9),
     sauce: mat(0x8a1f10, 0.5, 0, 0xff3a0f, 0.55),
-    cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1.0, metalness: 0, transparent: true, opacity: 0.55, depthWrite: false })
+    cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1.0, metalness: 0, transparent: true, opacity: 0.50, depthWrite: false, emissive: 0xdfe9ff, emissiveIntensity: 0.45 })
   };
   var planetGroup = new THREE.Group();
   scene.add(planetGroup);
@@ -958,8 +958,8 @@ window.addEventListener('unhandledrejection', function (e) {
         map: glowTex, color: 0xff5a22, transparent: true, opacity: 0.55,
         depthWrite: false, blending: THREE.AdditiveBlending
       }));
-      glow.position.copy(d).multiplyScalar(R + h + 1.0);
-      glow.scale.set(3.4, 3.4, 1);
+      glow.position.copy(d).multiplyScalar(R + h + 0.45);
+      glow.scale.set(2.2, 2.2, 1);
       planetGroup.add(glow);
 
       var bubbles = [];
@@ -1112,7 +1112,7 @@ window.addEventListener('unhandledrejection', function (e) {
   var playerGroup = new THREE.Group();
   var bodyPivot = new THREE.Group();
   playerGroup.add(bodyPivot);
-  playerGroup.scale.setScalar(1.72);
+  playerGroup.scale.setScalar(1.38);
   scene.add(playerGroup);
   playerGroup.position.copy(player.pos);
 
@@ -2077,7 +2077,7 @@ window.addEventListener('unhandledrejection', function (e) {
   function updateVents(dt) {
     for (var i = 0; i < VENTS.length; i++) {
       var v = VENTS[i];
-      if (v.glow) v.glow.material.opacity = 0.4 + Math.sin(state.elapsed * 3 + i) * 0.18;
+      if (v.glow) v.glow.material.opacity = 0.30 + Math.sin(state.elapsed * 3 + i) * 0.14;
       for (var b = 0; b < v.bubbles.length; b++) {
         var bb = v.bubbles[b];
         var s = 1 + Math.abs(Math.sin(state.elapsed * 2 + bb.ph)) * 0.18;
@@ -2093,8 +2093,8 @@ window.addEventListener('unhandledrejection', function (e) {
   var camZoom = 1;
 
   function cameraTarget(out) {
-    var vertical = 3.9 + camExtra + camZoom * 6.2;
-    var backDist = 6.6 + camExtra * 1.6 + camZoom * 10.5;
+    var vertical = 4.5 + camExtra + camZoom * 6.2;
+    var backDist = 7.6 + camExtra * 1.6 + camZoom * 10.5;
     out.copy(player.dir).multiplyScalar(R + CFG.alt + vertical).addScaledVector(player.fwd, -backDist);
     return out;
   }
@@ -2263,6 +2263,7 @@ window.addEventListener('unhandledrejection', function (e) {
     vents: VENTS,
     monoliths: MONO,
     hazards: hazards,
+    items: items,
     start: startGame,
     eat: function (n) {
       for (var i = 0; i < n; i++) {
