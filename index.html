@@ -337,7 +337,13 @@
     <div class="highlight">정기 모임 · 매월 마지막 주 일요일 16:00 ~ 18:00 · 회비 분기 1만 원(모임 운영비)</div>
 
     <div class="ap-wrap">
-      <form class="ap-form" id="applyForm" novalidate>
+      <form class="ap-form" id="applyForm" method="POST" action="https://formsubmit.co/onthestage95@naver.com" target="apSink" novalidate>
+        <input type="hidden" name="_subject" id="apSubject" value="[FSM 독서회] 입교 신청">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://fsmbookclub.github.io/#apply">
+        <input type="hidden" name="_replyto" id="apReplyTo" value="">
+        <input type="hidden" name="form_url" id="apFormUrl" value="https://fsmbookclub.github.io/#apply">
         <label class="rv-field">
           <span>이름 또는 닉네임 <em>필수</em></span>
           <input type="text" id="apName" name="name" maxlength="30" placeholder="모임에서 불릴 이름" autocomplete="nickname" required>
@@ -360,6 +366,7 @@
         <div class="rv-msg" id="apMsg" role="status" aria-live="polite"></div>
         <button type="submit" class="btn btn-primary btn-block" id="apSubmit">🍝 신청 보내기</button>
       </form>
+      <iframe name="apSink" id="apSink" title="신청 전송 결과" style="display:none;width:0;height:0;border:0;" aria-hidden="true"></iframe>
 
       <aside class="ap-aside">
         <h4>모임 안내</h4>

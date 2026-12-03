@@ -7,20 +7,22 @@
      예) var KAKAO_OPENCHAT_URL = "https://open.kakao.com/o/abcd1234";
      비워 두면 인스타그램(@fsmbookclub) DM 안내가 대신 보입니다.
 
-   신청 내용은 FormSubmit(무료 정적 폼 서비스)을 거쳐
-   NOTIFY_EMAIL 로 즉시 메일이 갑니다. 별도 서버가 필요 없습니다.
+   신청서는 FormSubmit(무료 정적 폼 서비스)의 기본 전송 방식인
+   <form method="POST" action="https://formsubmit.co/..."> 그대로 보냅니다.
+   응답은 숨은 iframe 으로 들어가므로 화면이 바뀌지 않습니다. 서버가 필요 없습니다.
+
+   ※ 알림 메일을 처음 받으려면 FormSubmit 이 보낸
+     'Activate Form' 메일에서 한 번만 활성화를 눌러야 합니다.
+     (그 전까지 들어온 신청서도 FormSubmit 이 30일간 보관했다가
+      활성화 후 한꺼번에 보내 줍니다.)
    ============================================================ */
 
 var KAKAO_OPENCHAT_URL = "";
 
-/* 알림을 받을 메일 주소. FormSubmit에서 'Activate Form'을 한 번 누르면
-   이 주소로 신청서가 바로 도착합니다. 활성화 메일에 적힌 해시값을 쓰면
-   페이지 소스에 주소 대신 그 값을 넣을 수도 있습니다. */
 var NOTIFY_EMAIL = "onthestage95@naver.com";
 var INSTAGRAM_DM_URL = "https://ig.me/m/fsmbookclub";
 var APPLY_STORE_KEY = "fsm.apply.submissions";
 var APPLY_MAX_KEEP = 10;
-var APPLY_TIMEOUT_MS = 30000;
 
 (function () {
   "use strict";
@@ -32,7 +34,6 @@ var APPLY_TIMEOUT_MS = 30000;
   if (!form || !doneBox) return;
 
   var lastRecord = null;
-
   /* ---------- 작은 도우미 ---------- */
   function $(id) { return document.getElementById(id); }
 
@@ -104,39 +105,6 @@ var APPLY_TIMEOUT_MS = 30000;
     });
   }
 
-  /* ---------- 전송 ---------- */
-  function send(record) {
-    var payload = {
-      _subject: "[FSM 독서회] 입교 신청 · " + record.name,
-      _template: "table",
-      _captcha: "false",
-      "이름·닉네임": record.name,
-      "연락처(휴대폰/카카오톡 ID)": record.contact,
-      "이메일": record.email || "(없음)",
-      "자기소개·참여 동기": record.intro || "(없음)",
-      "보낸 시각": record.sentAt,
-      "보낸 곳": record.from
-    };
-
-    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-    var timer = ctrl
-      ? setTimeout(function () { ctrl.abort(); }, APPLY_TIMEOUT_MS)
-      : null;
-
-    return fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload),
-      signal: ctrl ? ctrl.signal : undefined
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (body) {
-          return { status: res.status, ok: res.ok, body: body };
-        });
-      })
-      .finally(function () { if (timer) clearTimeout(timer); });
-  }
-
   /* ---------- 완료 카드 ---------- */
   function chatButton() {
     if (KAKAO_OPENCHAT_URL) {
@@ -178,8 +146,8 @@ var APPLY_TIMEOUT_MS = 30000;
       '정기 모임은 매월 마지막 주 일요일 16:00 ~ 18:00입니다. ' +
       '다른 신청서를 쓰려면 <a href="#applyForm" id="apReset">여기를 눌러</a> 주세요.</p>';
 
-    setMsg("", "");
     form.hidden = true;
+    setMsg("", "");
     doneBox.hidden = false;
     doneBox.scrollIntoView({ behavior: "smooth", block: "center" });
 
@@ -214,19 +182,35 @@ var APPLY_TIMEOUT_MS = 30000;
 
   /* ---------- 제출 ---------- */
   form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-
     var name = val("apName");
     var contact = val("apContact");
     var email = val("apEmail");
     var intro = val("apIntro");
     var honey = val("apHoney");
 
-    if (honey) return; // 봇이 채운 숨은 칸
-    if (!name) { setMsg("이름 또는 닉네임을 적어 주세요.", "error"); $("apName").focus(); return; }
-    if (!contact) { setMsg("연락처(휴대폰 번호 또는 카카오톡 ID)를 적어 주세요.", "error"); $("apContact").focus(); return; }
+    if (honey) { ev.preventDefault(); return; }  // 봇이 채운 숨은 칸
+    if (!name) {
+      ev.preventDefault();
+      setMsg("이름 또는 닉네임을 적어 주세요.", "error");
+      $("apName").focus();
+      return;
+    }
+    if (!contact) {
+      ev.preventDefault();
+      setMsg("연락처(휴대폰 번호 또는 카카오톡 ID)를 적어 주세요.", "error");
+      $("apContact").focus();
+      return;
+    }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setMsg("이메일 주소를 다시 확인해 주세요.", "error"); $("apEmail").focus(); return;
+      ev.preventDefault();
+      setMsg("이메일 주소를 다시 확인해 주세요.", "error");
+      $("apEmail").focus();
+      return;
+    }
+    if (navigator.onLine === false) {
+      ev.preventDefault();
+      setMsg("지금은 인터넷에 연결되어 있지 않습니다. 연결 후 다시 보내 주세요.", "error");
+      return;
     }
 
     var record = {
@@ -240,56 +224,22 @@ var APPLY_TIMEOUT_MS = 30000;
     lastRecord = record;
     saveLocal(record);
 
+    /* 메일 제목과 회신 주소를 신청 내용에 맞춰 채웁니다 */
+    if ($("apSubject")) $("apSubject").value = "[FSM 독서회] 입교 신청 · " + name;
+    if ($("apReplyTo")) $("apReplyTo").value = email || "";
+    if ($("apFormUrl")) $("apFormUrl").value = location.href;
+
     submitBtn.disabled = true;
     submitBtn.textContent = "보내는 중…";
     setMsg("신청서를 보내고 있습니다…", "info");
 
-    send(record)
-      .then(function (res) {
-        var body = res.body || {};
-        var okFlag = String(body.success).toLowerCase() === "true";
-        var msg = String(body.message || "");
-        /* 폼이 아직 활성화 전이어도 신청서는 접수되어 보관됩니다. */
-        var pending = res.ok && /activ/i.test(msg);
-        if (okFlag || pending) {
-          showDone(record);
-          return;
-        }
-        throw new Error("formservice " + res.status + " " + msg);
-      })
-      .catch(function () {
-        setMsg(
-          "지금은 자동 전송이 되지 않았습니다. 신청 내용은 이 기기에 저장해 두었습니다. " +
-          "잠시 뒤 다시 보내거나, 아래 '신청 내용 복사하기'로 내용을 복사해 인스타그램 DM(@fsmbookclub)으로 보내 주세요.",
-          "error"
-        );
-        showRetry();
-      })
-      .finally(function () {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "🍝 신청 보내기";
-      });
+    /* 폼은 숨은 iframe(apSink)으로 그대로 전송되고, 화면은 완료 카드로 넘어갑니다. */
+    setTimeout(function () {
+      showDone(record);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "🍝 신청 보내기";
+    }, 200);
   });
 
   /* 전송 실패 시 복사 버튼만 따로 내어 줍니다 */
-  function showRetry() {
-    if (document.getElementById("apCopyFail")) return;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "apCopyFail";
-    btn.className = "btn btn-ghost btn-block";
-    btn.style.marginTop = "10px";
-    btn.textContent = "📋 신청 내용 복사하기";
-    btn.addEventListener("click", function () {
-      copyText(recordText(lastRecord))
-        .then(function () {
-          btn.textContent = "✅ 복사했습니다";
-          setTimeout(function () { btn.textContent = "📋 신청 내용 복사하기"; }, 2000);
-        })
-        .catch(function () {
-          window.prompt("아래 내용을 길게 눌러 복사해 주세요.", recordText(lastRecord));
-        });
-    });
-    msgBox.parentNode.insertBefore(btn, msgBox.nextSibling);
-  }
 })();
