@@ -508,6 +508,7 @@ window.addEventListener('unhandledrejection', function (e) {
   tileGeo.translate(0, -0.425, 0);
   var underGeo = new THREE.CylinderGeometry(0.9, 0.18, 1, 6);
   underGeo.rotateY(Math.PI / 6);
+  var bubbleGeo = new THREE.SphereGeometry(0.19, 10, 8);
 
   var M = {
     creamA: mat(0xe9cb90, 0.74),
@@ -522,6 +523,8 @@ window.addEventListener('unhandledrejection', function (e) {
   };
 
   (function buildMap() {
+    var buckets = { creamA: [], creamB: [], basil: [], basilB: [], lava: [] };
+    var underList = [];
     var q, r, d;
     for (q = -N; q <= N; q++) {
       var r1 = Math.max(-N, -q - N), r2 = Math.min(N, -q + N);
@@ -536,14 +539,10 @@ window.addEventListener('unhandledrejection', function (e) {
         else if (roll < 0.30) type = 'basil';
         else type = 'cream';
 
-        var material = type === 'lava' ? M.lava : (type === 'basil' ? (roll < 0.15 ? M.basilB : M.basil) : (roll < 0.6 ? M.creamA : M.creamB));
-        var mesh = new THREE.Mesh(tileGeo, material);
-        mesh.position.set(w.x, 0, w.z);
-        mesh.receiveShadow = true;
-        mesh.castShadow = type === 'lava';
-        scene.add(mesh);
+        var bucket = type === 'lava' ? 'lava' : (type === 'basil' ? (roll < 0.15 ? 'basilB' : 'basil') : (roll < 0.6 ? 'creamA' : 'creamB'));
+        buckets[bucket].push({ x: w.x, z: w.z });
 
-        var tile = { q: q, r: r, x: w.x, z: w.z, dist: dist, type: type, mesh: mesh, pillar: null, glow: null };
+        var tile = { q: q, r: r, x: w.x, z: w.z, dist: dist, type: type, mesh: null, pillar: null, glow: null };
         map[q + ',' + r] = tile;
         tiles.push(tile);
 
@@ -558,9 +557,9 @@ window.addEventListener('unhandledrejection', function (e) {
           tile.glow = spr;
           // bubbling sauce blobs
           for (var b = 0; b < 2; b++) {
-            var blob = new THREE.Mesh(new THREE.SphereGeometry(rand(0.14, 0.24), 10, 8), M.lava);
+            var blob = new THREE.Mesh(bubbleGeo, M.lava);
             blob.position.set(w.x + rand(-0.4, 0.4), 0.02, w.z + rand(-0.4, 0.4));
-            blob.scale.y = 0.4;
+            blob.scale.set(rand(0.8, 1.3), rand(0.3, 0.5), rand(0.8, 1.3));
             scene.add(blob);
             tile.bubble = blob;
           }
@@ -568,12 +567,40 @@ window.addEventListener('unhandledrejection', function (e) {
 
         // island underside for the outer ring
         if (d >= N - 1) {
-          var u = new THREE.Mesh(underGeo, M.rock);
-          u.position.set(w.x, -1.25 - rand(0, 0.5), w.z);
-          u.scale.y = rand(0.8, 1.9);
-          scene.add(u);
+          underList.push({ x: w.x, y: -1.25 - rand(0, 0.5), z: w.z, sy: rand(0.8, 1.9) });
         }
       }
+    }
+
+    // all 127 hex tiles: one instanced draw call per colour (fast on weak GPUs)
+    var matOf = { creamA: M.creamA, creamB: M.creamB, basil: M.basil, basilB: M.basilB, lava: M.lava };
+    var m4 = new THREE.Matrix4();
+    Object.keys(buckets).forEach(function (key) {
+      var list = buckets[key];
+      if (!list.length) return;
+      var im = new THREE.InstancedMesh(tileGeo, matOf[key], list.length);
+      for (var i = 0; i < list.length; i++) {
+        m4.makeTranslation(list[i].x, 0, list[i].z);
+        im.setMatrixAt(i, m4);
+      }
+      im.instanceMatrix.needsUpdate = true;
+      im.castShadow = key === 'lava';
+      im.receiveShadow = true;
+      im.frustumCulled = false;
+      scene.add(im);
+    });
+    if (underList.length) {
+      var uim = new THREE.InstancedMesh(underGeo, M.rock, underList.length);
+      var q0 = new THREE.Quaternion(), vs = new THREE.Vector3(), vp = new THREE.Vector3();
+      for (var ui = 0; ui < underList.length; ui++) {
+        vs.set(1, underList[ui].sy, 1);
+        vp.set(underList[ui].x, underList[ui].y, underList[ui].z);
+        m4.compose(vp, q0, vs);
+        uim.setMatrixAt(ui, m4);
+      }
+      uim.instanceMatrix.needsUpdate = true;
+      uim.frustumCulled = false;
+      scene.add(uim);
     }
 
     // island core underneath
