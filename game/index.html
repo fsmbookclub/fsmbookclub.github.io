@@ -1555,6 +1555,10 @@ window.addEventListener('unhandledrejection', function (e) {
   function tryBoost() {
     if (state.mode !== 'playing') return;
     if (state.boost < CFG.boostCost) return;
+    // 같은 탭에서 터치/마우스 이벤트가 겹쳐 두 번 들어와도 120ms 안에는 한 번만
+    var nowT = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (nowT - lastBoostAt < 120) return;
+    lastBoostAt = nowT;
     boostCount++;
     state.boost -= CFG.boostCost;
     state.dashing = 0.42;
@@ -1564,6 +1568,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
   var tmpV = new THREE.Vector3();
   var boostCount = 0;
+  var lastBoostAt = -1e9;
 
   function addScore(base, kind) {
     var m = mult();
