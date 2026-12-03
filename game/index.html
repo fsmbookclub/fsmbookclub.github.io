@@ -304,6 +304,7 @@ window.addEventListener('unhandledrejection', function (e) {
     #stickKnob { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
     #boostBtn { width: 96px; height: 96px; font-size: 17px; }
     body.touch #comboPanel { top: calc(122px + var(--safe-top)); }
+    body.touch #boostWrap { top: calc(102px + var(--safe-top)); width: min(46vw, 220px); }
   }
 </style>
 </head>
@@ -582,8 +583,8 @@ window.addEventListener('unhandledrejection', function (e) {
     var fov = 54;
     var extra = 0;
     if (aspect < 1.15) {
-      fov = 54 + clamp((1.15 - aspect) * 34, 0, 20);
-      extra = clamp((1.15 - aspect) * 6.5, 0, 4.2);
+      fov = 54 + clamp((1.15 - aspect) * 22, 0, 12);
+      extra = clamp((1.15 - aspect) * 1.6, 0, 1.4);
     }
     camera.aspect = aspect;
     camera.fov = fov;
@@ -737,7 +738,7 @@ window.addEventListener('unhandledrejection', function (e) {
     cheese: mat(0xf2b842, 0.38, 0.05, 0x4a2e00, 0.2),
     cheeseHole: mat(0xc48a24, 0.9),
     sauce: mat(0x8a1f10, 0.5, 0, 0xff3a0f, 0.55),
-    cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1.0, metalness: 0, transparent: true, opacity: 0.50, depthWrite: false, emissive: 0xdfe9ff, emissiveIntensity: 0.45 })
+    cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1.0, metalness: 0, transparent: true, opacity: 0.44, depthWrite: false, emissive: 0xe8f0ff, emissiveIntensity: 0.55 })
   };
   var planetGroup = new THREE.Group();
   scene.add(planetGroup);
@@ -935,9 +936,9 @@ window.addEventListener('unhandledrejection', function (e) {
     while (placed.length < 7 && guard++ < 4000) {
       var d = randomDir();
       var lv = landField(d);
-      if (lv <= 0.32) continue;
+      if (lv <= 0.50) continue;
       var h = heightFromLand(d, lv);
-      if (h > 0.10) continue;
+      if (h > 0.12) continue;
       var ok = true;
       for (var p = 0; p < placed.length; p++) {
         if (angDist(placed[p], d) < 0.42) { ok = false; break; }
