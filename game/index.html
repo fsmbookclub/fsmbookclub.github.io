@@ -434,10 +434,10 @@ window.addEventListener('unhandledrejection', function (e) {
   })();
 
   // lights
-  var hemi = new THREE.HemisphereLight(0xcfe6ff, 0x7a5232, 0.40);
+  var hemi = new THREE.HemisphereLight(0xcfe6ff, 0x8a6238, 0.46);
   scene.add(hemi);
 
-  var sun = new THREE.DirectionalLight(0xfff1d4, 0.72);
+  var sun = new THREE.DirectionalLight(0xfff1d4, 0.78);
   sun.position.set(10, 17, 8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -451,13 +451,7 @@ window.addEventListener('unhandledrejection', function (e) {
   sun.shadow.radius = 2;
   scene.add(sun);
 
-  var fillLight = new THREE.PointLight(0xffa868, 0.25, 60);
-  fillLight.position.set(-11, 7, -9);
-  scene.add(fillLight);
-
-  var rimLight = new THREE.PointLight(0x8fd0ff, 0.15, 60);
-  rimLight.position.set(9, 4, -12);
-  scene.add(rimLight);
+  // 포인트 라이트는 픽셀당 비용이 커서(약한 GPU) 생략 — hemi + sun 으로 충분한 조도
 
   // ---------------------------------------------------------------- helpers
   function makeRadialTexture(inner, outer, size) {
