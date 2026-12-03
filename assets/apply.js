@@ -19,7 +19,7 @@
 
 var KAKAO_OPENCHAT_URL = "";
 
-var NOTIFY_EMAIL = "onthestage95@naver.com";
+var NOTIFY_EMAIL = "creatioxnihil5@gmail.com";
 var INSTAGRAM_DM_URL = "https://ig.me/m/fsmbookclub";
 var APPLY_STORE_KEY = "fsm.apply.submissions";
 var APPLY_MAX_KEEP = 10;
