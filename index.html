@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>날아다니는 스파게티 괴물교 독서회 · FSM Book Club</title>
 <meta name="description" content="날아다니는 스파게티 괴물교 독서회(FSM Book Club) 선언문과 모임 안내. 매월 마지막 주 일요일 16:00 ~ 18:00.">
-<link rel="stylesheet" href="assets/reviews.css?v=20261202e">
-<link rel="stylesheet" href="assets/apply.css?v=20261203h">
+<link rel="stylesheet" href="assets/apply.css?v=20261203i">
 <style>
   :root{
     --wheat:#f6e7c4;
@@ -174,7 +173,6 @@
     <li><a href="#s05">05 태도</a></li>
     <li><a href="#s06">06 다섯 교리</a></li>
     <li><a href="#s07">07 공동체</a></li>
-    <li><a href="#s08">08 리뷰</a></li>
     <li><a href="#creed">선언</a></li>
     <li><a href="game/">명상</a></li>
     <li class="nav-li-pill"><a class="nav-pill" href="#apply">신청</a></li>
@@ -298,48 +296,8 @@
     <div class="highlight">책은 출발점이고, 질문은 방향이며, 대화는 우리가 함께 만들어가는 여정입니다.</div>
   </section>
 
-  <section id="s08">
-    <div class="sec-num">08</div>
-    <h3>우리가 읽은 책</h3>
-    <p class="subhead">Read. Think. Question. Review.</p>
-    <p>읽고 남은 질문을 기록해 두는 곳입니다. 사진 한 장, 한 줄, 그리고 조금 더 긴 생각. 모임원은 로그인해 리뷰를 쓰고 고칠 수 있고, 방문자는 누구나 우리가 읽은 책을 읽을 수 있습니다.</p>
-
-    <div class="rv-authbar" id="rvAuthBar" aria-live="polite"></div>
-    <p class="rv-note" id="rvModeNote"></p>
-
-    <div class="rv-toolbar">
-      <button type="button" class="btn btn-primary" id="rvWriteBtn">✍️ 리뷰 쓰기</button>
-      <label class="rv-search">
-        <span class="sr-only">리뷰 검색</span>
-        <input type="search" id="rvSearch" placeholder="책 제목 · 저자 · 한줄평 검색" autocomplete="off">
-      </label>
-      <label class="rv-select">
-        <span class="sr-only">정렬</span>
-        <select id="rvSort">
-          <option value="new">최신순</option>
-          <option value="rating_desc">별점 높은순</option>
-          <option value="rating_asc">별점 낮은순</option>
-        </select>
-      </label>
-      <label class="rv-select">
-        <span class="sr-only">별점 필터</span>
-        <select id="rvRating">
-          <option value="all">별점 전체</option>
-          <option value="5">★5</option>
-          <option value="4">★4</option>
-          <option value="3">★3</option>
-          <option value="2">★2</option>
-          <option value="1">★1</option>
-        </select>
-      </label>
-    </div>
-    <div class="rv-count" id="rvCount"></div>
-    <div class="rv-feed" id="rvFeed"></div>
-    <div class="rv-empty" id="rvEmpty" hidden></div>
-  </section>
-
   <section id="apply">
-    <div class="sec-num">09</div>
+    <div class="sec-num">08</div>
     <h3>입교 신청</h3>
     <p class="subhead">Come for the pasta. Stay for the questions.</p>
     <p>선언문을 읽고 마음이 움직였다면, 몇 줄만 남겨 주세요. 신청은 상시로 받고 있으며, 확인하는 대로 연락드립니다. 책을 다 읽어 오지 않아도, 질문만 가지고 오셔도 좋습니다.</p>
@@ -409,138 +367,6 @@
   날아다니는 스파게티 괴물교 독서회 (FSM Book Club) · 매월 마지막 주 일요일 16:00 ~ 18:00
 </footer>
 
-<!-- ===================== 로그인 / 회원가입 ===================== -->
-<div class="rv-modal" id="authModal" aria-hidden="true">
-  <div class="rv-modal__backdrop" data-close></div>
-  <div class="rv-modal__panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <button type="button" class="rv-modal__x" data-close aria-label="닫기">✕</button>
-    <p class="rv-kicker">FSM Book Club</p>
-    <h3 id="authTitle">모임원 로그인</h3>
-    <div class="rv-tabs" role="tablist">
-      <button type="button" class="rv-tab is-active" data-authtab="signin" role="tab" aria-selected="true">로그인</button>
-      <button type="button" class="rv-tab" data-authtab="signup" role="tab" aria-selected="false">회원가입</button>
-    </div>
-    <form id="authForm" data-mode="signin" novalidate>
-      <label class="rv-field">
-        <span>이메일</span>
-        <input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com" required>
-      </label>
-      <label class="rv-field" id="authNickWrap" hidden>
-        <span>닉네임</span>
-        <input type="text" id="authNick" maxlength="16" placeholder="리뷰에 표시될 이름" autocomplete="nickname">
-      </label>
-      <label class="rv-field">
-        <span>비밀번호</span>
-        <input type="password" id="authPassword" minlength="6" autocomplete="current-password" placeholder="6자 이상" required>
-      </label>
-      <div class="rv-msg" id="authMsg" role="status"></div>
-      <button type="submit" class="btn btn-primary btn-block" id="authSubmit">로그인</button>
-    </form>
-    <p class="rv-note" id="authNote"></p>
-  </div>
-</div>
-
-<!-- ===================== 리뷰 작성 / 수정 ===================== -->
-<div class="rv-modal" id="editorModal" aria-hidden="true">
-  <div class="rv-modal__backdrop" data-close></div>
-  <div class="rv-modal__panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
-    <button type="button" class="rv-modal__x" data-close aria-label="닫기">✕</button>
-    <p class="rv-kicker">Book Review</p>
-    <h3 id="editorTitle">리뷰 쓰기</h3>
-    <form id="editorForm" novalidate>
-      <label class="rv-field">
-        <span>책 제목 <em>필수</em></span>
-        <input type="text" id="edTitle" maxlength="80" placeholder="예: 총, 균, 쇠" required>
-      </label>
-      <label class="rv-field">
-        <span>저자</span>
-        <input type="text" id="edAuthor" maxlength="60" placeholder="예: 재레드 다이아몬드">
-      </label>
-      <div class="rv-field">
-        <span>별점</span>
-        <div class="rv-starpick" id="edStars" role="radiogroup" aria-label="별점">
-          <button type="button" data-star="1" aria-label="1점">★</button>
-          <button type="button" data-star="2" aria-label="2점">★</button>
-          <button type="button" data-star="3" aria-label="3점">★</button>
-          <button type="button" data-star="4" aria-label="4점">★</button>
-          <button type="button" data-star="5" aria-label="5점">★</button>
-        </div>
-      </div>
-      <label class="rv-field">
-        <span>한줄평 <em>필수 · 짧고 강하게</em></span>
-        <input type="text" id="edOneliner" maxlength="60" placeholder="예: 질문은 답보다 오래 남는다">
-        <small><span id="edOneCount">0</span>/60</small>
-      </label>
-      <label class="rv-field">
-        <span>자세한 리뷰</span>
-        <textarea id="edBody" rows="5" maxlength="2000" placeholder="인상 깊었던 문장, 의심이 간 지점, 함께 이야기하고 싶은 질문…"></textarea>
-      </label>
-      <div class="rv-field">
-        <span>사진 <em>선택</em></span>
-        <div class="rv-photoprev" id="edPhotoPrev" hidden>
-          <img id="edPhotoImg" alt="첨부한 사진 미리보기">
-          <button type="button" id="edPhotoRemove">✕ 빼기</button>
-        </div>
-        <div class="rv-photobtns">
-          <label class="btn btn-ghost"><span>📷 사진 찍기</span><input type="file" accept="image/*" capture="environment" id="edCamera" hidden></label>
-          <label class="btn btn-ghost"><span>🖼️ 앨범에서 선택</span><input type="file" accept="image/*" id="edGallery" hidden></label>
-        </div>
-        <p class="rv-hint">찍은 사진은 자동으로 줄여서(긴 변 1200px, JPEG) 저장합니다. 인스타 스토리 카드의 배경으로도 쓰입니다.</p>
-      </div>
-      <div class="rv-msg" id="editorMsg" role="status"></div>
-      <div class="rv-actions">
-        <button type="button" class="btn btn-ghost" data-close>취소</button>
-        <button type="submit" class="btn btn-primary" id="edSave">저장</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- ===================== 인스타 스토리 스튜디오 ===================== -->
-<div class="rv-modal rv-modal--wide" id="storyModal" aria-hidden="true">
-  <div class="rv-modal__backdrop" data-close></div>
-  <div class="rv-modal__panel" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
-    <button type="button" class="rv-modal__x" data-close aria-label="닫기">✕</button>
-    <p class="rv-kicker">Instagram Story · 1080 × 1920</p>
-    <h3 id="storyTitle">스토리 카드</h3>
-    <div class="rv-story__body">
-      <div class="rv-story__stage">
-        <canvas id="storyCanvas" width="1080" height="1920" aria-label="인스타그램 스토리 카드 미리보기"></canvas>
-      </div>
-      <div class="rv-story__side">
-        <div class="rv-styles" id="storyStyles" role="group" aria-label="스토리 스타일">
-          <button type="button" class="rv-style is-active" data-style="dark">다크 매거진</button>
-          <button type="button" class="rv-style" data-style="cream">크림 폴라로이드</button>
-          <button type="button" class="rv-style" data-style="gold">FSM 골드</button>
-        </div>
-        <button type="button" class="btn btn-primary" id="storyShare">📲 인스타 스토리로 공유</button>
-        <button type="button" class="btn btn-ghost" id="storyDownload">⬇️ 이미지 저장 (PNG)</button>
-        <p class="rv-hint" id="storyHint">공유를 누르면 iOS·안드로이드 공유 시트가 열립니다. <b>Instagram → 스토리</b>를 고르면 바로 올라갑니다. 인스타그램이 목록에 없으면 이미지 저장 후 인스타그램 앱 → 스토리 → 사진첩에서 선택하세요.</p>
-        <div class="rv-msg" id="storyStatus" role="status"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== 삭제 확인 ===================== -->
-<div class="rv-modal" id="confirmModal" aria-hidden="true">
-  <div class="rv-modal__backdrop" data-close></div>
-  <div class="rv-modal__panel rv-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
-    <h3 id="confirmTitle">리뷰를 지울까요?</h3>
-    <p id="confirmBody"></p>
-    <div class="rv-actions">
-      <button type="button" class="btn btn-ghost" id="confirmNo">취소</button>
-      <button type="button" class="btn btn-danger" id="confirmYes">지우기</button>
-    </div>
-  </div>
-</div>
-
-<div class="rv-toast" id="rvToast" role="status" aria-live="polite"></div>
-
-<script src="assets/config.js?v=20261202e"></script>
-<script src="assets/store.js?v=20261202e"></script>
-<script src="assets/story.js?v=20261202e"></script>
-<script src="assets/app.js?v=20261202e"></script>
-<script src="assets/apply.js?v=20261203c"></script>
+<script src="assets/apply.js?v=20261203i"></script>
 </body>
 </html>

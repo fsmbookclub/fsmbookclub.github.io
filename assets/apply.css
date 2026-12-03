@@ -1,7 +1,58 @@
 /* ============================================================
-   FSM Book Club · 입교 신청 (신청하기 탭)
+   FSM Book Club · 입교 신청 (신청 탭)
    선언문 페이지의 팔레트(wheat/sauce/deep/noodle)를 그대로 씁니다.
+   ------------------------------------------------------------
+   리뷰 탭을 걷어내면서, 신청 폼이 함께 쓰던 기본 조각
+   (버튼 · 입력칸 · 알림 메시지)을 reviews.css 에서 이 파일로 옮겨 왔습니다.
+   클래스 이름(rv-field, rv-msg)은 apply.js 가 그대로 쓰고 있어 유지합니다.
    ============================================================ */
+
+/* [hidden]은 .rv-field{display:block}보다 약해서 직접 눌러 둡니다 */
+[hidden]{display:none !important;}
+
+/* ---------- 버튼 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:inherit;font-size:.92rem;font-weight:700;line-height:1.2;
+  padding:12px 18px;border-radius:10px;border:1px solid transparent;
+  cursor:pointer;text-decoration:none;
+  transition:transform .08s ease, background .15s ease, box-shadow .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:translateY(1px);}
+.btn[disabled]{opacity:.55;cursor:default;}
+.btn-primary{background:var(--sauce);color:#fff;box-shadow:0 6px 16px rgba(168,50,31,.18);}
+.btn-primary:hover{background:#922b1a;}
+.btn-ghost{background:#fff;color:var(--deep);border-color:var(--line);}
+.btn-ghost:hover{background:#fff8ea;}
+.btn-block{width:100%;}
+
+/* ---------- 입력칸 ---------- */
+.rv-field{display:block;margin:0 0 14px;}
+.rv-field > span{
+  display:flex;align-items:baseline;gap:8px;
+  font-size:.84rem;font-weight:800;color:var(--deep);margin-bottom:6px;
+}
+.rv-field > span em{font-style:normal;font-weight:600;color:var(--muted);font-size:.76rem;}
+.rv-field input[type=text],.rv-field input[type=email],.rv-field input[type=password],.rv-field textarea{
+  width:100%;font:inherit;font-size:.96rem;color:var(--deep);
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;
+}
+.rv-field textarea{resize:vertical;min-height:110px;line-height:1.7;}
+.rv-field small{display:block;text-align:right;font-size:.74rem;color:var(--muted);margin-top:4px;}
+.rv-field input:focus,.rv-field textarea:focus{
+  outline:2px solid rgba(168,50,31,.35);outline-offset:1px;border-color:var(--sauce);
+}
+
+/* ---------- 알림 메시지 ---------- */
+.rv-msg{
+  display:none;margin:0 0 12px;padding:10px 12px;border-radius:10px;
+  font-size:.86rem;line-height:1.5;font-weight:600;
+}
+.rv-msg.is-show{display:block;}
+.rv-msg.is-error{background:#fbeae6;color:#8d2b1c;border:1px solid #f0cdc4;}
+.rv-msg.is-ok{background:#eef6ec;color:#3c6234;border:1px solid #cfe3c9;}
+.rv-msg.is-info{background:#fdf3dc;color:#6b4a12;border:1px solid #efdcae;}
 
 /* 내비게이션 강조 탭 */
 nav a.nav-pill{
