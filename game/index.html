@@ -7,6 +7,16 @@
 <meta name="description" content="날아다니는 스파게티 괴물이 3D 육각 아일랜드에서 스파게티를 먹어치우는 아케이드 게임" />
 <meta name="theme-color" content="#1a1030" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8D%9D%3C/text%3E%3C/svg%3E" />
+<script>
+/* 오류 수집 (콘솔 에러 0건 검증용, 동작에는 영향 없음) */
+window.__errs = [];
+window.addEventListener('error', function (e) {
+  window.__errs.push(String((e && e.message) || e));
+});
+window.addEventListener('unhandledrejection', function (e) {
+  window.__errs.push('promise: ' + String(e && e.reason));
+});
+</script>
 <style>
   :root {
     --cream: #ffe9bf;
@@ -89,8 +99,10 @@
   #muteTag { letter-spacing: 0.06em; color: rgba(255, 231, 190, 0.55); font-weight: 700; }
 
   #hints {
-    position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
-    font-size: 12px; color: rgba(255, 233, 197, 0.62); white-space: nowrap; letter-spacing: 0.02em;
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    font-size: 12px; color: rgba(255, 233, 197, 0.72); white-space: nowrap; letter-spacing: 0.02em;
+    padding: 6px 14px; border-radius: 999px; background: rgba(26, 14, 32, 0.42);
+    border: 1px solid rgba(255, 226, 170, 0.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   }
   kbd {
     display: inline-block; min-width: 20px; padding: 1px 6px; margin: 0 2px;
@@ -392,6 +404,8 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -415,14 +429,14 @@
     var tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     scene.background = tex;
-    scene.fog = new THREE.Fog(0xf2c69f, 40, 92);
+    scene.fog = new THREE.Fog(0xe8bf9d, 46, 104);
   })();
 
   // lights
-  var hemi = new THREE.HemisphereLight(0xbfe0ff, 0x9a6a42, 0.85);
+  var hemi = new THREE.HemisphereLight(0xbcd8ff, 0x6d4a2e, 0.36);
   scene.add(hemi);
 
-  var sun = new THREE.DirectionalLight(0xfff0cf, 1.15);
+  var sun = new THREE.DirectionalLight(0xfff0cf, 0.82);
   sun.position.set(10, 17, 8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -436,11 +450,11 @@
   sun.shadow.radius = 2;
   scene.add(sun);
 
-  var fillLight = new THREE.PointLight(0xffb073, 0.55, 60);
+  var fillLight = new THREE.PointLight(0xffa868, 0.30, 60);
   fillLight.position.set(-11, 7, -9);
   scene.add(fillLight);
 
-  var rimLight = new THREE.PointLight(0x8fd0ff, 0.35, 60);
+  var rimLight = new THREE.PointLight(0x8fd0ff, 0.18, 60);
   rimLight.position.set(9, 4, -12);
   scene.add(rimLight);
 
@@ -502,15 +516,15 @@
   underGeo.rotateY(Math.PI / 6);
 
   var M = {
-    creamA: mat(0xf6e0b0, 0.72),
-    creamB: mat(0xefd39b, 0.74),
-    basil: mat(0x86b85a, 0.78),
-    basilB: mat(0x77a94e, 0.8),
-    lava: mat(0xb8352a, 0.55, 0, 0xff4a1e, 1.35),
-    rim: mat(0xc9935a, 0.95),
-    rock: mat(0x6b4a35, 0.98),
-    cheese: mat(0xffc94a, 0.42, 0.05, 0x6b4400, 0.5),
-    cheeseHole: mat(0xd99e28, 0.9)
+    creamA: mat(0xe0c188, 0.74),
+    creamB: mat(0xd3b174, 0.78),
+    basil: mat(0x74a24c, 0.8),
+    basilB: mat(0x668f41, 0.82),
+    lava: mat(0x8c2a1a, 0.5, 0, 0xff3a0f, 0.75),
+    rim: mat(0xb9824c, 0.95),
+    rock: mat(0x54392a, 0.98),
+    cheese: mat(0xe2a83c, 0.4, 0.05, 0x6b4400, 0.28),
+    cheeseHole: mat(0xb97f22, 0.9)
   };
 
   (function buildMap() {
@@ -523,7 +537,7 @@
         var dist = Math.hypot(w.x, w.z);
         var roll = Math.random();
         var type;
-        if (d === 0 || d === 1) type = 'cream';
+        if (d <= 2) type = 'cream';
         else if (roll < 0.085 + (d === 2 ? 0.02 : 0)) type = 'lava';
         else if (roll < 0.30) type = 'basil';
         else type = 'cream';
@@ -643,11 +657,26 @@
   var playerGroup = new THREE.Group();
   var bodyPivot = new THREE.Group();
   playerGroup.add(bodyPivot);
+  playerGroup.scale.setScalar(1.5);
   scene.add(playerGroup);
 
-  var noodleMat = mat(0xf8d78d, 0.48, 0.0, 0x3a2400, 0.18);
-  var noodleMat2 = mat(0xffe2a4, 0.5, 0.0, 0x3a2400, 0.12);
-  var coreMat = mat(0xf0c46a, 0.62);
+  // soft ground shadow + warm aura so the monster reads clearly from above
+  var blobSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: makeRadialTexture('rgba(40,16,10,0.55)', 'rgba(40,16,10,0)', 128),
+    transparent: true, opacity: 0.55, depthWrite: false
+  }));
+  blobSprite.scale.set(2.7, 2.7, 1);
+  blobSprite.position.y = 0.04;
+  scene.add(blobSprite);
+  var auraSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTex, color: 0xffc46a, transparent: true, opacity: 0.28, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  auraSprite.scale.set(3.4, 3.4, 1);
+  playerGroup.add(auraSprite);
+
+  var noodleMat = mat(0xf2cd82, 0.5, 0.0, 0x2a1800, 0.14);
+  var noodleMat2 = mat(0xffdc9a, 0.52, 0.0, 0x2a1800, 0.1);
+  var coreMat = mat(0xd9ab55, 0.66);
   var meatMat = mat(0x74391c, 0.95);
   var meatMat2 = mat(0x8d4a26, 0.95);
   var eyeWhiteMat = mat(0xfffdf2, 0.35);
@@ -859,6 +888,7 @@
       if (!t) continue;
       if (Math.hypot(t.x, t.z) > 9.6) continue;
       if (t.dist < 1) continue;
+      if (Math.hypot(t.x - player.pos.x, t.z - player.pos.z) < 2.3) continue;
       if (!tileFreeForItem(t)) continue;
       return t;
     }
@@ -1330,8 +1360,7 @@
     player.pos.y = lerp(player.pos.y, targetY, 1 - Math.exp(-8 * dt));
 
     playerGroup.position.copy(player.pos);
-    var bankZ = -player.vel.x * 0.055;
-    var bankX = player.vel.z * 0.05;
+    var bankZ = -player.vel.x * 0.055;    var bankX = player.vel.z * 0.05;
     playerGroup.rotation.z = lerp(playerGroup.rotation.z, bankZ, 1 - Math.exp(-6 * dt));
     playerGroup.rotation.x = lerp(playerGroup.rotation.x, bankX, 1 - Math.exp(-6 * dt));
 
@@ -1385,6 +1414,10 @@
     }
 
     if (player.chomp > 0) player.chomp -= dt;
+
+    blobSprite.position.set(player.pos.x, 0.05, player.pos.z);
+    var bs = 2.4 + player.grow * 0.8;
+    blobSprite.scale.set(bs, bs, 1);
   }
 
   function updateItems(dt) {
@@ -1457,7 +1490,7 @@
   }
 
   function updateCamera(dt) {
-    var targetPos = new THREE.Vector3(player.pos.x * 0.62, 15.6, player.pos.z * 0.62 + 12.4);
+    var targetPos = new THREE.Vector3(player.pos.x * 0.55, 12.9, player.pos.z * 0.55 + 9.9);
     // keep full island in view when near the centre
     camera.position.lerp(targetPos, 1 - Math.exp(-3.2 * dt));
     if (state.shake > 0) {
@@ -1555,7 +1588,7 @@
   state.mode = 'ready';
   // show the monster on the title screen with a few floating noodles
   for (var si = 0; si < 6; si++) spawnItem('spag');
-  camera.position.set(0, 15.6, 14.6);
+  camera.position.set(0, 12.9, 11.9);
   updateHud();
   requestAnimationFrame(frame);
 
