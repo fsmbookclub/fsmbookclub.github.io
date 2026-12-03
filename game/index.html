@@ -431,10 +431,10 @@ window.addEventListener('unhandledrejection', function (e) {
   })();
 
   // lights
-  var hemi = new THREE.HemisphereLight(0xcfe6ff, 0x7a5232, 0.34);
+  var hemi = new THREE.HemisphereLight(0xcfe6ff, 0x7a5232, 0.40);
   scene.add(hemi);
 
-  var sun = new THREE.DirectionalLight(0xfff1d4, 0.62);
+  var sun = new THREE.DirectionalLight(0xfff1d4, 0.72);
   sun.position.set(10, 17, 8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -555,8 +555,8 @@ window.addEventListener('unhandledrejection', function (e) {
           var spr = new THREE.Sprite(new THREE.SpriteMaterial({
             map: glowTex, color: 0xff5a22, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending
           }));
-          spr.position.set(w.x, 0.55, w.z);
-          spr.scale.set(2.6, 1.8, 1);
+          spr.position.set(w.x, 0.35, w.z);
+          spr.scale.set(2.8, 1.6, 1);
           scene.add(spr);
           tile.glow = spr;
           // bubbling sauce blobs
@@ -727,7 +727,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
     // googly eyes on stalks
     player.eyes = [];
-    var eyeSpec = [[-0.21, 0.40, 0.20, -0.24], [0.22, 0.46, 0.18, 0.26]];
+    var eyeSpec = [[-0.24, 0.46, 0.34, -0.24], [0.25, 0.52, 0.32, 0.26]];
     for (var e = 0; e < 2; e++) {
       var s = eyeSpec[e];
       var stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.28, 6), noodleMat2);
@@ -738,11 +738,11 @@ window.addEventListener('unhandledrejection', function (e) {
 
       var eye = new THREE.Group();
       eye.position.set(s[0], s[1], s[2]);
-      var white = new THREE.Mesh(new THREE.SphereGeometry(0.175, 16, 12), eyeWhiteMat);
+      var white = new THREE.Mesh(new THREE.SphereGeometry(0.195, 16, 12), eyeWhiteMat);
       white.castShadow = true;
       eye.add(white);
-      var pupil = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), pupilMat);
-      pupil.position.set(0, 0.01, 0.13);
+      var pupil = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), pupilMat);
+      pupil.position.set(0, 0.01, 0.145);
       eye.add(pupil);
       bodyPivot.add(eye);
       player.eyes.push({ group: eye, pupil: pupil, base: new THREE.Vector3(s[0], s[1], s[2]) });
@@ -1523,7 +1523,7 @@ window.addEventListener('unhandledrejection', function (e) {
     if (state.mode === 'playing') {
       state.elapsed += dt;
       state.time -= dt;
-      if (state.dashing > 0) state.dashing -= dt;
+      if (state.dashing > 0) state.dashing = Math.max(0, state.dashing - dt);
       if (state.comboTimer > 0) {
         state.comboTimer -= dt;
         if (state.comboTimer <= 0 && state.combo > 0) { state.combo = 0; }
