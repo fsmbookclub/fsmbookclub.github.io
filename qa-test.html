@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>QA (임시)</title>
+<style>
+  body{margin:0;background:#8a8a8a;font:12px/1.4 monospace;display:flex;gap:12px;align-items:flex-start;padding:8px;}
+  iframe{border:0;background:#fff;flex:0 0 auto;}
+  #log{position:fixed;left:8px;bottom:8px;max-width:48vw;max-height:40vh;overflow:auto;background:#111;color:#0f0;padding:8px;white-space:pre-wrap;z-index:9;}
+</style>
+</head>
+<body>
+<iframe id="mq"></iframe>
+<iframe id="dq"></iframe>
+<pre id="log">loading…</pre>
+<script>
+(function () {
+  var hook = "<script>window.__errs=[];window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName&&(t.src||t.href)){window.__errs.push('RES '+t.tagName+' '+(t.src||t.href));}else{window.__errs.push('JS '+e.message+' @'+(e.filename||'')+':'+e.lineno);}} ,true);window.addEventListener('unhandledrejection',function(e){window.__errs.push('REJ '+String((e.reason&&e.reason.message)||e.reason));});<\/script>";
+
+  fetch('index.html?qa=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      var doc = html.replace('<head>', '<head>' + hook);
+      place('mq', 390, 844, doc);
+      place('dq', 1280, 900, doc);
+      setTimeout(report, 3500);
+    })
+    .catch(function (e) {
+      document.getElementById('log').textContent = 'FETCH FAIL ' + e;
+    });
+
+  function place(id, w, h, doc) {
+    var f = document.getElementById(id);
+    f.width = w; f.height = h;
+    f.style.width = w + 'px'; f.style.height = h + 'px';
+    f.srcdoc = doc;
+  }
+
+  function rect(d, sel) {
+    var el = d.querySelector(sel);
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)];
+  }
+
+  function report() {
+    var out = {};
+    ['mq', 'dq'].forEach(function (id) {
+      var f = document.getElementById(id);
+      var w = f.contentWindow, d = f.contentDocument;
+      var navA = Array.prototype.map.call(d.querySelectorAll('nav a'), function (a) { return a.textContent.trim(); });
+      var btns = Array.prototype.map.call(d.querySelectorAll('.btn'), function (b) {
+        return b.textContent.trim() + ':' + w.getComputedStyle(b).backgroundColor;
+      });
+      var field = d.querySelector('.rv-field input');
+      out[id] = {
+        ready: d.readyState,
+        errors: w.__errs,
+        scrollWidth: d.documentElement.scrollWidth,
+        bodyScrollWidth: d.body.scrollWidth,
+        viewportW: w.innerWidth,
+        horizontalOverflow: d.documentElement.scrollWidth > w.innerWidth,
+        navLinks: navA,
+        navRect: rect(d, 'nav'),
+        navUlRect: rect(d, 'nav ul'),
+        navPillRect: rect(d, 'nav a.nav-pill'),
+        heroRect: rect(d, '.hero'),
+        btnStyles: btns,
+        fieldDisplay: field ? w.getComputedStyle(field.closest('.rv-field')).display : null,
+        fieldHeight: field ? Math.round(field.getBoundingClientRect().height) : null,
+        applyFormRect: rect(d, '#applyForm'),
+        asideRect: rect(d, '.ap-aside'),
+        sectionNums: Array.prototype.map.call(d.querySelectorAll('.sec-num'), function (s) { return s.textContent.trim(); }),
+        reviewLeftovers: d.querySelectorAll('[id^=rv], .rv-modal, #s08').length,
+        applyMsgDisplay: d.getElementById('apMsg') ? w.getComputedStyle(d.getElementById('apMsg')).display : null
+      };
+    });
+    document.getElementById('log').textContent = JSON.stringify(out, null, 1);
+    window.__qaResult = out;
+  }
+})();
+</script>
+</body>
+</html>
