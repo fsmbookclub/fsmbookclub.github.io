@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>FSM mobile viewport check</title>
+<style>
+  body { margin: 0; background: #0b0b12; color: #ddd; font: 13px/1.5 -apple-system, "Malgun Gothic", sans-serif; padding: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin: 0 0 6px; letter-spacing: .04em; color: #9aa; }
+  iframe { border: 1px solid #333; background: #000; display: block; border-radius: 8px; }
+</style>
+</head>
+<body>
+<figure>
+  <figcaption>HOME 390 × 844</figcaption>
+  <iframe id="homePortrait" src="/" width="390" height="844"></iframe>
+</figure>
+<figure>
+  <figcaption>GAME 390 × 844</figcaption>
+  <iframe id="gamePortrait" src="/game/?touch=1" width="390" height="844"></iframe>
+</figure>
+<figure>
+  <figcaption>GAME 844 × 390</figcaption>
+  <iframe id="gameLandscape" src="/game/?touch=1" width="844" height="390"></iframe>
+</figure>
+</body>
+</html>
