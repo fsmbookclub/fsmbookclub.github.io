@@ -399,6 +399,12 @@ window.addEventListener('unhandledrejection', function (e) {
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  var QPARAM = (function () {
+    var m = /[?&]q=(low|mid|high)/.exec(location.search);
+    return m ? m[1] : null;
+  })();
+  if (QPARAM === 'low') renderer.setPixelRatio(0.5);
+  else if (QPARAM === 'mid') renderer.setPixelRatio(0.8);
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputEncoding = THREE.LinearEncoding;
   renderer.toneMapping = THREE.NoToneMapping;
@@ -1542,6 +1548,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
   function degradeQuality(level) {
     qualityLevel = level;
+    if (QPARAM) return;
     if (level === 1) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1) * 0.75);
       return;
@@ -1658,6 +1665,7 @@ window.addEventListener('unhandledrejection', function (e) {
     state: state,
     player: player,
     scene: scene,
+    renderer: renderer,
     map: map,
     lava: lava,
     start: startGame,
