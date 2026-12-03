@@ -1117,7 +1117,15 @@ window.addEventListener('unhandledrejection', function (e) {
   function onKeyDown(e) {
     var code = e.code;
     if (KEYMAP[code]) {
-      keys[KEYMAP[code]] = true;
+      var k = KEYMAP[code];
+      // 짧게 톡 누르는 입력에도 반응하도록 첫 입력에 작은 추진력
+      if (!keys[k] && state.mode === 'playing') {
+        if (k === 'up') player.vel.z -= 2.2;
+        else if (k === 'down') player.vel.z += 2.2;
+        else if (k === 'left') player.vel.x -= 2.2;
+        else if (k === 'right') player.vel.x += 2.2;
+      }
+      keys[k] = true;
       e.preventDefault();
       Sfx.unlock();
     } else if (code === 'Space') {
