@@ -13,9 +13,9 @@ nav li.nav-li-pill{display:flex;align-items:center;}
 
 /* 좁은 화면에서는 탭이 너무 여러 줄로 늘어나지 않게 */
 @media (max-width:640px){
-  nav ul{gap:12px;padding:0 16px;}
-  nav a{font-size:.82rem;padding:9px 0;}
-  nav a.nav-pill{padding:4px 10px;margin:4px 0;}
+  nav ul{gap:10px;padding:0 14px;}
+  nav a{font-size:.8rem;padding:8px 0;}
+  nav a.nav-pill{padding:4px 9px;margin:4px 0;}
 }
 
 /* 히어로 신청 버튼 */
