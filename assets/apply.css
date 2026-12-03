@@ -12,11 +12,6 @@ nav a.nav-pill:hover{background:#fdf3dc;text-decoration:none;}
 nav li.nav-li-pill{display:flex;align-items:center;}
 
 /* 좁은 화면에서는 탭이 너무 여러 줄로 늘어나지 않게 */
-@media (max-width:640px){
-  nav ul{gap:10px;padding:0 14px;}
-  nav a{font-size:.8rem;padding:8px 0;}
-  nav a.nav-pill{padding:4px 9px;margin:4px 0;}
-}
 
 /* 히어로 신청 버튼 */
 .hero-cta{margin:26px 0 0;}

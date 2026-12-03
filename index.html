@@ -6,7 +6,7 @@
 <title>날아다니는 스파게티 괴물교 독서회 · FSM Book Club</title>
 <meta name="description" content="날아다니는 스파게티 괴물교 독서회(FSM Book Club) 선언문과 모임 안내. 매월 마지막 주 일요일 16:00 ~ 18:00.">
 <link rel="stylesheet" href="assets/reviews.css?v=20261202e">
-<link rel="stylesheet" href="assets/apply.css?v=20261203e">
+<link rel="stylesheet" href="assets/apply.css?v=20261203f">
 <style>
   :root{
     --wheat:#f6e7c4;
@@ -52,6 +52,12 @@
     font-size:.88rem;font-weight:600;
   }
   nav a:hover{text-decoration:underline;}
+  /* 좁은 화면에서는 탭이 세 줄로 늘어나지 않게 (index.html이 마지막에 오므로 여기서 지정) */
+  @media (max-width:640px){
+    nav ul{gap:10px;padding:0 14px;}
+    nav a{font-size:.8rem;padding:8px 0;}
+    nav a.nav-pill{padding:4px 9px;margin:4px 0;}
+  }
   .hero{
     max-width:920px;margin:0 auto;padding:64px 20px 44px;
     text-align:center;
