@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>probe</title>
+<style>body{font:13px/1.5 monospace;padding:12px}pre{background:#111;color:#0f0;padding:10px;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1 style="font-size:14px">FormSubmit 진단</h1>
+<pre id="ajax">ajax: waiting</pre>
+<pre id="native">native: waiting</pre>
+<pre id="nav">nav: waiting</pre>
+<iframe name="sink" id="sink" style="width:600px;height:220px;border:1px solid #999"></iframe>
+
+<form id="nf" action="https://formsubmit.co/onthestage95@naver.com" method="POST" target="sink">
+  <input type="hidden" name="_subject" value="[FSM] 프로브 native">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://fsmbookclub.github.io/qa-temp/sent.html">
+  <input type="hidden" name="form_url" value="https://fsmbookclub.github.io/qa-temp/probe.html">
+  <input type="hidden" name="이름" value="프로브native">
+  <input type="hidden" name="내용" value="native POST 진단용 제출입니다.">
+</form>
+
+<script>
+(function () {
+  var aj = document.getElementById('ajax');
+  fetch('https://formsubmit.co/ajax/onthestage95@naver.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      _subject: '[FSM] 프로브 ajax',
+      _template: 'table',
+      _captcha: 'false',
+      form_url: 'https://fsmbookclub.github.io/qa-temp/probe.html',
+      이름: '프로브ajax',
+      내용: 'ajax 진단용 제출입니다.'
+    })
+  }).then(function (r) {
+    return r.text().then(function (t) {
+      aj.textContent = 'ajax: STATUS ' + r.status + ' TYPE ' + r.type + '\nBODY ' + t.slice(0, 500);
+    });
+  }).catch(function (e) {
+    aj.textContent = 'ajax: FETCH ERROR (' + e.name + ') ' + e.message;
+  });
+
+  document.getElementById('nf').submit();
+
+  var sink = document.getElementById('sink');
+  setTimeout(function () {
+    var out;
+    try {
+      out = 'iframe url: ' + sink.contentWindow.location.href + '\niframe text: ' +
+        (sink.contentDocument ? sink.contentDocument.body.innerText.slice(0, 300) : '(no doc)');
+    } catch (e) {
+      out = 'iframe cross-origin (still on formsubmit.co) — redirect to _next did NOT happen. err=' + e.name;
+    }
+    document.getElementById('native').textContent = 'native: ' + out;
+  }, 9000);
+
+  fetch('https://formsubmit.co/onthestage95@naver.com', { method: 'HEAD' })
+    .then(function (r) { document.getElementById('nav').textContent = 'HEAD: ' + r.status + ' type ' + r.type; })
+    .catch(function (e) { document.getElementById('nav').textContent = 'HEAD error: ' + e.name + ' ' + e.message; });
+})();
+</script>
+</body>
+</html>
