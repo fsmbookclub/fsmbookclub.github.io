@@ -403,9 +403,8 @@ window.addEventListener('unhandledrejection', function (e) {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.outputEncoding = THREE.LinearEncoding;
+  renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -427,16 +426,15 @@ window.addEventListener('unhandledrejection', function (e) {
     g.fillStyle = grad;
     g.fillRect(0, 0, 16, 256);
     var tex = new THREE.CanvasTexture(c);
-    tex.encoding = THREE.sRGBEncoding;
     scene.background = tex;
     scene.fog = new THREE.Fog(0xe8bf9d, 46, 104);
   })();
 
   // lights
-  var hemi = new THREE.HemisphereLight(0xbcd8ff, 0x6d4a2e, 0.36);
+  var hemi = new THREE.HemisphereLight(0xcfe6ff, 0x7a5232, 0.34);
   scene.add(hemi);
 
-  var sun = new THREE.DirectionalLight(0xfff0cf, 0.82);
+  var sun = new THREE.DirectionalLight(0xfff1d4, 0.62);
   sun.position.set(10, 17, 8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -450,11 +448,11 @@ window.addEventListener('unhandledrejection', function (e) {
   sun.shadow.radius = 2;
   scene.add(sun);
 
-  var fillLight = new THREE.PointLight(0xffa868, 0.30, 60);
+  var fillLight = new THREE.PointLight(0xffa868, 0.25, 60);
   fillLight.position.set(-11, 7, -9);
   scene.add(fillLight);
 
-  var rimLight = new THREE.PointLight(0x8fd0ff, 0.18, 60);
+  var rimLight = new THREE.PointLight(0x8fd0ff, 0.15, 60);
   rimLight.position.set(9, 4, -12);
   scene.add(rimLight);
 
@@ -469,7 +467,6 @@ window.addEventListener('unhandledrejection', function (e) {
     g.fillStyle = grad;
     g.fillRect(0, 0, c.width, c.height);
     var t = new THREE.CanvasTexture(c);
-    t.encoding = THREE.sRGBEncoding;
     return t;
   }
   var glowTex = makeRadialTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0)', 64);
@@ -516,11 +513,11 @@ window.addEventListener('unhandledrejection', function (e) {
   underGeo.rotateY(Math.PI / 6);
 
   var M = {
-    creamA: mat(0xe0c188, 0.74),
-    creamB: mat(0xd3b174, 0.78),
-    basil: mat(0x74a24c, 0.8),
-    basilB: mat(0x668f41, 0.82),
-    lava: mat(0x8c2a1a, 0.5, 0, 0xff3a0f, 0.75),
+    creamA: mat(0xe9cb90, 0.74),
+    creamB: mat(0xdcb877, 0.78),
+    basil: mat(0x6f9f45, 0.8),
+    basilB: mat(0x5f8e3c, 0.82),
+    lava: mat(0x7e2417, 0.5, 0, 0xff3a0f, 0.55),
     rim: mat(0xb9824c, 0.95),
     rock: mat(0x54392a, 0.98),
     cheese: mat(0xe2a83c, 0.4, 0.05, 0x6b4400, 0.28),
