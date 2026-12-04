@@ -2101,9 +2101,13 @@ window.addEventListener('unhandledrejection', function (e) {
   var camPos = new THREE.Vector3();
   var camZoom = 1;
 
+  // 플레이 카메라: 지구본 곡률과 전방 시야가 함께 보이도록 거리·높이를 넉넉히
+  var CAM_PLAY_UP = 6.0;      // 표면 위 카메라 높이 (줌아웃 전 4.5)
+  var CAM_PLAY_BACK = 9.4;    // 캐릭터 뒤 후방 거리 (줌아웃 전 7.6)
+
   function cameraTarget(out) {
-    var vertical = 4.5 + camExtra + camZoom * 6.2;
-    var backDist = 7.6 + camExtra * 1.6 + camZoom * 10.5;
+    var vertical = CAM_PLAY_UP + camExtra + camZoom * 6.6;
+    var backDist = CAM_PLAY_BACK + camExtra * 1.6 + camZoom * 11.0;
     out.copy(player.dir).multiplyScalar(R + CFG.alt + vertical).addScaledVector(player.fwd, -backDist);
     return out;
   }
