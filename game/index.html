@@ -577,6 +577,7 @@ window.addEventListener('unhandledrejection', function (e) {
   var camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 900);
 
   var camExtra = 0;
+  var camShort = 1;
   function fitCamera() {
     var w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
     var aspect = w / h;
@@ -590,6 +591,8 @@ window.addEventListener('unhandledrejection', function (e) {
     camera.fov = fov;
     camera.updateProjectionMatrix();
     camExtra = extra;
+    // 화면 높이가 낮은 가로 모드 폰에서는 줌아웃 폭을 줄여 캐릭터가 작아지지 않게
+    camShort = h < 560 ? 0.55 : 1;
   }
   fitCamera();
 
@@ -2102,12 +2105,14 @@ window.addEventListener('unhandledrejection', function (e) {
   var camZoom = 1;
 
   // 플레이 카메라: 지구본 곡률과 전방 시야가 함께 보이도록 거리·높이를 넉넉히
-  var CAM_PLAY_UP = 6.0;      // 표면 위 카메라 높이 (줌아웃 전 4.5)
-  var CAM_PLAY_BACK = 9.4;    // 캐릭터 뒤 후방 거리 (줌아웃 전 7.6)
+  var CAM_UP_OLD = 4.5;       // 줌아웃 전 표면 위 카메라 높이
+  var CAM_BACK_OLD = 7.6;     // 줌아웃 전 캐릭터 뒤 후방 거리
+  var CAM_UP_NEW = 6.0;       // 줌아웃 후 높이
+  var CAM_BACK_NEW = 9.4;     // 줌아웃 후 후방 거리
 
   function cameraTarget(out) {
-    var vertical = CAM_PLAY_UP + camExtra + camZoom * 6.6;
-    var backDist = CAM_PLAY_BACK + camExtra * 1.6 + camZoom * 11.0;
+    var vertical = CAM_UP_OLD + (CAM_UP_NEW - CAM_UP_OLD) * camShort + camExtra + camZoom * 6.6;
+    var backDist = CAM_BACK_OLD + (CAM_BACK_NEW - CAM_BACK_OLD) * camShort + camExtra * 1.6 + camZoom * 11.0;
     out.copy(player.dir).multiplyScalar(R + CFG.alt + vertical).addScaledVector(player.fwd, -backDist);
     return out;
   }
