@@ -668,6 +668,7 @@ window.addEventListener('unhandledrejection', function (e) {
     return new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)).normalize();
   }
   function angDist(a, b) { return Math.acos(clamp(a.dot(b), -1, 1)); }
+  var START_DIR = dirFromLL(30, 12);     // 첫 대륙 위에서 시작 (장애물 배치에서도 제외)
   function noise3(v, s) {
     return Math.sin(v.x * 3.1 + s) * 0.52 +
            Math.sin(v.y * 2.3 - s * 1.7) * 0.28 +
@@ -888,9 +889,10 @@ window.addEventListener('unhandledrejection', function (e) {
     while (placed.length < 8 && guard++ < 4000) {
       var d = randomDir();
       var lv = landField(d);
-      if (lv <= 0.45) continue;
+      if (lv < 0.45) continue;
       var h = heightFromLand(d, lv);
       if (h < 0.07 || h > 0.30) continue;
+      if (angDist(d, START_DIR) < 0.42) continue;
       var ok = true;
       for (var p = 0; p < placed.length; p++) {
         if (angDist(placed[p].d, d) < 0.35) { ok = false; break; }
@@ -939,6 +941,7 @@ window.addEventListener('unhandledrejection', function (e) {
       if (lv <= 0.50) continue;
       var h = heightFromLand(d, lv);
       if (h > 0.12) continue;
+      if (angDist(d, START_DIR) < 0.42) continue;
       var ok = true;
       for (var p = 0; p < placed.length; p++) {
         if (angDist(placed[p], d) < 0.42) { ok = false; break; }
@@ -1091,7 +1094,6 @@ window.addEventListener('unhandledrejection', function (e) {
   scene.add(sun.target);
 
   // ---------------------------------------------------------------- player
-  var START_DIR = dirFromLL(30, 12);     // 첫 대륙 위에서 시작
   var player = {
     dir: START_DIR.clone(),
     fwd: new THREE.Vector3(0, 0, 1),
