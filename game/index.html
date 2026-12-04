@@ -576,16 +576,6 @@ window.addEventListener('unhandledrejection', function (e) {
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 900);
 
-  // 카메라 값 임시 오버라이드 (?cfov= &cup= &cback= &clf= &cld= — 값이 없으면 평소대로)
-  var CAMQ = (function () {
-    var q = (window.location && window.location.search) || '';
-    function num(k) {
-      var m = q.match(new RegExp('[?&]' + k + '=(-?[0-9.]+)'));
-      return m ? parseFloat(m[1]) : null;
-    }
-    return { fov: num('cfov'), up: num('cup'), back: num('cback'), lf: num('clf'), ld: num('cld') };
-  })();
-
   var camExtra = 0;
   var camShort = 1;
   var camPort = 0;   // 세로로 긴 화면 보정 강도 (0 = 가로/데스크톱, 1 = 세로 폰)
@@ -601,7 +591,6 @@ window.addEventListener('unhandledrejection', function (e) {
     // 세로 화면: 시야각을 조금 더 넓혀 양옆 지구본 윤곽까지 담는다
     camPort = clamp((1.05 - aspect) / 0.5, 0, 1);
     fov += camPort * 4;
-    if (CAMQ.fov !== null) fov = CAMQ.fov;
     camera.aspect = aspect;
     camera.fov = fov;
     camera.updateProjectionMatrix();
@@ -2135,8 +2124,6 @@ window.addEventListener('unhandledrejection', function (e) {
       + camPort * CAM_PORT_UP + camZoom * 6.6;
     var backDist = CAM_BACK_OLD + (CAM_BACK_NEW - CAM_BACK_OLD) * camShort + camExtra * 1.6
       + camPort * CAM_PORT_BACK + camZoom * 11.0;
-    if (CAMQ.up !== null) vertical = CAMQ.up + camZoom * 6.6;
-    if (CAMQ.back !== null) backDist = CAMQ.back + camZoom * 11.0;
     out.copy(player.dir).multiplyScalar(R + CFG.alt + vertical).addScaledVector(player.fwd, -backDist);
     return out;
   }
@@ -2151,9 +2138,8 @@ window.addEventListener('unhandledrejection', function (e) {
     camUp.lerp(player.dir, snap ? 1 : 1 - Math.exp(-7 * dt)).normalize();
     camera.up.copy(camUp);
 
-    var lookF = CAMQ.lf !== null ? CAMQ.lf : 2.4;
-    var lookD = CAMQ.ld !== null ? CAMQ.ld : 0.9 + camPort * CAM_PORT_LOOK_D;
-    var look = tmpV2.copy(player.pos).addScaledVector(player.fwd, lookF).addScaledVector(player.dir, -lookD);
+    var look = tmpV2.copy(player.pos).addScaledVector(player.fwd, 2.4)
+      .addScaledVector(player.dir, -(0.9 + camPort * CAM_PORT_LOOK_D));
     // 타이틀 화면에서는 행성 중심을 바라봐 지구본이 화면 가운데 오게 한다
     if (camZoom > 0.01) look.lerp(tmpV.set(0, 0, 0), camZoom * 0.82);
     if (snap) camLook.copy(look);
