@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>FSM camera check</title>
+<style>
+  body { margin: 0; background: #0b0b12; color: #ddd; font: 13px/1.4 -apple-system, "Malgun Gothic", sans-serif; padding: 10px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin: 0 0 4px; letter-spacing: .04em; color: #9aa; }
+  iframe { border: 1px solid #333; background: #000; display: block; }
+</style>
+</head>
+<body>
+<figure>
+  <figcaption>A 기본 (13.0 / 13.46 / ld 4.5)</figcaption>
+  <iframe id="f1" src="/game/?touch=1&amp;v=p1" width="390" height="844"></iframe>
+</figure>
+<figure>
+  <figcaption>B (12 / 12 / ld 5)</figcaption>
+  <iframe id="f2" src="/game/?touch=1&amp;v=p2&amp;cup=12&amp;cback=12&amp;cld=5" width="390" height="844"></iframe>
+</figure>
+<figure>
+  <figcaption>C (13 / 13.5 / ld 6)</figcaption>
+  <iframe id="f3" src="/game/?touch=1&amp;v=p3&amp;cup=13&amp;cback=13.5&amp;cld=6" width="390" height="844"></iframe>
+</figure>
+<figure>
+  <figcaption>D (14.5 / 15 / ld 5)</figcaption>
+  <iframe id="f4" src="/game/?touch=1&amp;v=p4&amp;cup=14.5&amp;cback=15&amp;cld=5" width="390" height="844"></iframe>
+</figure>
+<script>
+  var done = 0;
+  var timer = setInterval(function () {
+    ['f1', 'f2', 'f3', 'f4'].forEach(function (id) {
+      var fr = document.getElementById(id);
+      try {
+        var w = fr.contentWindow;
+        if (w && w.FSM && !fr.dataset.started) {
+          fr.dataset.started = '1';
+          w.FSM.start();
+          done++;
+          if (done === 4) window.__allStarted = true;
+        }
+      } catch (e) {}
+    });
+  }, 300);
+</script>
+</body>
+</html>
