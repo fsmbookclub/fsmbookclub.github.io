@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>FSM camera check</title>
+<title>FSM viewport check</title>
 <style>
   body { margin: 0; background: #0b0b12; color: #ddd; font: 13px/1.4 -apple-system, "Malgun Gothic", sans-serif; padding: 10px; }
   figcaption { margin: 0 0 4px; letter-spacing: .04em; color: #9aa; }
@@ -13,18 +13,23 @@
 </head>
 <body>
 <figure>
-  <figcaption id="cap">GAME 390 × 844</figcaption>
-  <iframe id="gamePortrait" src="/game/?touch=1&amp;v=cam1" width="390" height="844"></iframe>
+  <figcaption id="cap">check</figcaption>
+  <iframe id="frame" src="/" width="390" height="844"></iframe>
 </figure>
 <script>
-  var q = location.search.replace(/^\?/, '');
-  var params = new URLSearchParams(q);
+  var params = new URLSearchParams(location.search);
+  var mode = params.get('m') || 'home';
+  var fr = document.getElementById('frame');
   var cap = document.getElementById('cap');
-  cap.textContent = 'GAME 390 × 844 · ' + (q || 'default');
-  var extra = params.get('game');
-  if (extra) {
-    var fr = document.getElementById('gamePortrait');
-    fr.src = '/game/?' + extra;
+  if (mode === 'game') {
+    fr.width = 390; fr.height = 844; fr.src = '/game/?touch=1&v=camfinal';
+    cap.textContent = 'GAME 390 × 844';
+  } else if (mode === 'land') {
+    fr.width = 844; fr.height = 390; fr.src = '/game/?touch=1&v=camfinal';
+    cap.textContent = 'GAME 844 × 390';
+  } else {
+    fr.width = 390; fr.height = 844; fr.src = '/?v=navfinal';
+    cap.textContent = 'HOME 390 × 844';
   }
 </script>
 </body>
